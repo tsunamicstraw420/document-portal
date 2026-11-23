@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flex Mileage Tracker Plan</title>
+<style>
+  :root{
+    --bg:#0e1014; --card:#171a21; --card2:#1d212a; --line:#2a2f3a;
+    --text:#ffffff; --muted:#c9ced8;
+    --commute:#8b93a3; --route:#3ecf8e; --home:#f5a524; --wait:#5b8def; --warn:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:40px 24px 80px}
+  h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+  h2{font-size:24px;margin:48px 0 14px;padding-top:8px;border-top:1px solid var(--line)}
+  h3{font-size:19px;margin:22px 0 8px}
+  p,li{color:var(--text)}
+  .sub{color:var(--muted);font-size:16px;margin:0 0 24px}
+  a{color:#7fb4ff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+  .card h3:first-child,.card .tag+h3{margin-top:10px}
+  .callout{border-left:5px solid var(--home)}
+  .callout.green{border-left-color:var(--route)}
+  .callout.red{border-left-color:var(--warn)}
+  .callout.blue{border-left-color:var(--wait)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid.two{grid-template-columns:1fr 1fr}
+  .grid .card{margin:0}
+  .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.03em;padding:3px 10px;border-radius:999px;color:#0e1014}
+  .t-commute{background:var(--commute)} .t-route{background:var(--route)} .t-home{background:var(--home)} .t-wait{background:var(--wait)} .t-warn{background:var(--warn)}
+  .timeline{display:flex;height:58px;border-radius:12px;overflow:hidden;margin:18px 0 8px;font-weight:700;font-size:15px;color:#0e1014}
+  .timeline div{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;line-height:1.2}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;margin:12px 0;font-size:16px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  th{color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+  .num{font-variant-numeric:tabular-nums}
+  ol.phases{list-style:none;padding:0;margin:0;counter-reset:ph}
+  ol.phases>li{counter-increment:ph;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px 14px 70px;margin:14px 0;position:relative}
+  ol.phases>li:before{content:counter(ph);position:absolute;left:20px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--route);color:#0e1014;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .check{color:var(--route);font-weight:700}
+  .q{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+  .q b.h{display:block;margin-bottom:4px}
+  .src li{font-size:15px;color:var(--muted)}
+  .small{font-size:15px;color:var(--muted)}
+  blockquote{margin:10px 0;padding:8px 14px;border-left:3px solid var(--line);color:var(--muted);font-style:italic}
+  @media (max-width:760px){
+    .wrap{padding:28px 16px 60px}
+    h1{font-size:28px}
+    .grid,.grid.two{grid-template-columns:1fr}
+    .timeline{height:auto;flex-direction:column}
+    .timeline div{width:100% !important;padding:10px}
+    table{font-size:15px}
+    th,td{padding:8px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Amazon Flex Mileage &amp; Gas Tracker: Research and Plan</h1>
+<p class="sub">Version 4, November 21, 2026. Project folder: <b>AI_bots/Amazon_Flex_Tracker</b>. Nothing has been built yet. Version 4: the install route is AltStore's no-computer renewal, chosen Nov 21. Your VPN (NordVPN) is on the Mac, not the phone, so the phone helper doesn't clash with it.</p>
+
+<div class="card callout green">
+  <h3>The short version</h3>
+  <ul>
+    <li><b>What we build:</b> a personal iPhone app. It splits each Flex shift into <b>home → station</b>, <b>the delivery route</b>, and <b>last stop → home</b>. Each leg gets its own miles and time. Waiting time at the station is logged on its own.</li>
+    <li><b>Money:</b> it shows <b>gas cost per shift</b> and <b>profit per hour after gas</b>.</li>
+    <li><b>Taxes:</b> it prints an IRS-style mileage log with the right rate for each date. You said you have a home office. If it qualifies under the IRS test, <b>both home legs can count as business miles</b> too.</li>
+    <li><b>No weekly reinstall:</b> AltStore renews the app automatically whenever your phone is on Wi-Fi. The Mac is needed only once, for setup. The app is free to install.</li>
+    <li><b>Why build our own:</b> I checked 14 apps. None splits a shift by station and home with a time for each leg.</li>
+  </ul>
+</div>
+
+<h2>1. What a Flex shift looks like to the app</h2>
+<div class="timeline" role="img" aria-label="A shift split into four parts">
+  <div class="t-commute" style="width:18%">Home → Station</div>
+  <div class="t-wait" style="width:12%">Wait / load</div>
+  <div class="t-route" style="width:52%">Delivery route</div>
+  <div class="t-home" style="width:18%">Last stop → Home</div>
+</div>
+<p class="small">The widths only show the order of the legs, not real times.</p>
+<div class="grid">
+  <div class="card"><span class="tag t-commute">LEG 1</span><h3>Home → Station</h3><p>Starts when you tap <b>Start shift</b>. Ends on its own when you drive into any of your station circles on the map. You pick up from two or more stations, and the app watches all of them.</p></div>
+  <div class="card"><span class="tag t-route">LEG 2</span><h3>Delivery route</h3><p>Starts when you drive out of the station circle. Runs until you tap <b>Last drop done</b>. Waiting and loading time inside the circle is logged as "Wait / load".</p></div>
+  <div class="card"><span class="tag t-home">LEG 3</span><h3>Last stop → Home</h3><p>Starts at your last drop-off. Ends on its own when you reach your home circle. The app then asks what the block paid.</p></div>
+</div>
+<p>You tap twice per shift. Amazon's FAQ says blocks are "typically 3-6 hours" and the pay shown in the offer is guaranteed "regardless of whether a block ends early or late." So the app can pre-fill the offer amount, and you only add tips afterward.</p>
+
+<h2>2. Taxes: which miles count</h2>
+<p>The governing rule is IRS Revenue Ruling 99-7. I read its text in the IRS bulletin. It starts by saying trips between home and work are normally "nondeductible commuting expenses," then lists three exceptions.</p>
+
+<div class="card callout green"><span class="tag t-route">APPLIES TO YOU · HOME OFFICE</span>
+  <h3>Exception 3: home is your principal place of business</h3>
+  <blockquote>"If a taxpayer's residence is the taxpayer's principal place of business … the taxpayer may deduct daily transportation expenses incurred in going between the residence and another work location in the same trade or business, regardless of whether the other work location is regular or temporary and regardless of the distance."</blockquote>
+  <p>If your home office qualifies, <b>home → station and last stop → home are both business miles.</b></p>
+  <p><b>IRS Publication 587 sets the test.</b> You use the office "exclusively and regularly for administrative or management activities" of the business. You also have "no other fixed location where you conduct substantial administrative or management activities." Examples it lists: "Keeping books and records," "Setting up appointments."</p>
+  <p class="small"><b>App:</b> the report labels both home legs "deductible if the home office qualifies." Have your tax preparer confirm the office passes the test. The app records every leg either way.</p></div>
+
+<div class="grid two">
+  <div class="card"><span class="tag t-commute">WITHOUT A QUALIFYING OFFICE</span>
+    <p>Home → station is a commute. Pub 463: "You can't deduct commuting expenses no matter how far your home is from your regular place of work."</p>
+    <p>Last stop → home falls under exception 2: trips between home and a <i>temporary</i> work location count if you have "one or more regular work locations away from the taxpayer's residence." No IRS text says whether a Flex station is a regular work location.</p></div>
+  <div class="card"><span class="tag t-route">ALWAYS</span>
+    <p>The delivery route is business driving. Everlance's Flex guide puts it this way: deductible mileage "begins once you leave the station with packages loaded."</p>
+    <p>Driving between two stations in one day is also business. Everlance: "not commute miles if you are traveling between work locations."</p></div>
+</div>
+
+<div class="card callout">
+  <h3>Mileage rate: 2026 has two rates</h3>
+  <table style="max-width:560px">
+    <colgroup><col style="width:58%"><col style="width:42%"></colgroup>
+    <thead><tr><th>Trips made</th><th>Business rate</th></tr></thead>
+    <tbody class="num">
+      <tr><td>Jan 1 – Jun 30, 2026</td><td>72.5¢ / mile</td></tr>
+      <tr><td>Jul 1 – Dec 31, 2026</td><td>76¢ / mile</td></tr>
+      <tr><td>2025, for comparison</td><td>70¢ / mile</td></tr>
+    </tbody>
+  </table>
+  <p>The IRS raised the rate mid-year "from recent increases in the price of fuel" (Announcement 2026-11), for expenses "on or after July 1, 2026." The app applies each trip's own rate.</p>
+</div>
+
+<h2>3. Gas, tolls and what Amazon pays</h2>
+<p>Everything in this section was read on Amazon Flex's own pages, once your VPN was paused.</p>
+<div class="grid two">
+  <div class="card"><span class="tag t-warn">AMAZON PAYS NONE OF IT</span>
+    <p>Amazon's FAQ asks "Will I be reimbursed for mileage, parking, or tolls?" and answers: "As an independent contractor, you are responsible for your own expenses."</p>
+    <p>So business tolls and parking are yours to deduct. Pub 463: "In addition to using the standard mileage rate, you can deduct any business-related parking fees and tolls." The app logs both.</p></div>
+  <div class="card"><span class="tag t-wait">FUEL HELP FROM AMAZON</span>
+    <p>Amazon's March 23, 2026 post says it adjusts offer pay "to reflect local conditions, such as recent increases in fuel prices."</p>
+    <p>It also offers "up to seven cents off per gallon" at Shell through Flex Rewards, and "up to 6% cash back" on fuel with the Amazon Flex Debit Card.</p>
+    <p><b>Right now:</b> from November 16 to 30, 2026, the card pays "up to 12% cash back on fuel."</p></div>
+</div>
+<div class="card callout red">
+  <h3>Gas and the deduction</h3>
+  <p>With the standard mileage rate, gas is already included. Pub 463 lists "gasoline (including gasoline taxes)" among the costs you can't deduct on top. The app tracks gas so you see real profit per block. It also gives your preparer the numbers for comparing against the "actual expenses" method.</p>
+</div>
+
+<h3>Where the gas numbers come from</h3>
+<table>
+  <colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+  <tbody>
+    <tr><td><b>Your fill-ups</b> (main)</td><td>You enter gallons, dollars and the odometer at each fill-up. That gives your car's real MPG and your real price.</td></tr>
+    <tr><td><b>Your car's EPA MPG</b></td><td>fueleconomy.gov provides city, highway and combined MPG. It works with no sign-up: I tested it.</td></tr>
+    <tr><td><b>Weekly gas price</b> (optional)</td><td>The federal EIA publishes a weekly regular-gas price, measured on Monday and released Tuesday. Only 9 states and 10 cities have their own figure; elsewhere it uses a multi-state region. It needs a free key; without one it refuses ("API_KEY_MISSING").</td></tr>
+    <tr><td><b>Amazon earnings</b></td><td>The Flex app's Earnings section shows a timeline of blocks and payments. Amazon's pages mention no export file, so you enter pay in our app. Gridwise Plus can pull Flex earnings automatically, at $14.99/month or $107.99/year.</td></tr>
+  </tbody>
+</table>
+
+<div class="card">
+  <h3>What the IRS wants in a mileage log</h3>
+  <ul>
+    <li>Records made "at or near the time" of the drive. Pub 463 says a log kept weekly counts as timely.</li>
+    <li>For each business trip: the date, the miles, the place, and the purpose. The IRS sample log also has start and end odometer columns.</li>
+    <li>Your total miles for the year.</li>
+  </ul>
+  <p>The app fills all of this in automatically. It can also take an odometer photo at the start and end of each shift as backup proof.</p>
+</div>
+
+<h2>4. What already exists</h2>
+<p>Prices come from each app's own pricing page or App Store listing, read today. "Not stated" means the listing didn't say, not that the app can't do it.</p>
+<table>
+  <colgroup><col style="width:20%"><col style="width:28%"><col style="width:52%"></colgroup>
+  <thead><tr><th>App</th><th>Price</th><th>Fit for a Flex shift</th></tr></thead>
+  <tbody>
+    <tr><td>MileShield</td><td>Free; Pro $39.99/yr</td><td><b>Closest on shifts:</b> names Amazon Flex and "groups [drives] into shifts." Leg split by station and home not stated.</td></tr>
+    <tr><td>Copilot for Flex</td><td>Free; $49.99/yr</td><td>Miles, time and estimated gas cost per block. 5 ratings. Leg split not stated.</td></tr>
+    <tr><td>Gridwise</td><td>Free; Plus $14.99/mo or $107.99/yr</td><td>The only app with automatic Amazon Flex earnings download (Plus).</td></tr>
+    <tr><td>MilesPro</td><td>$6.99/mo or $59.99/yr</td><td>Background drive detection; names Amazon Flex. 2 ratings.</td></tr>
+    <tr><td>FlexLogPro</td><td>$19.99 one-time</td><td>Typed-in odometer readings, fuel and toll log, CSV export.</td></tr>
+    <tr><td>FlexTrackr</td><td>Free</td><td>Miles per block, typed in; pay and hourly rate.</td></tr>
+    <tr><td>Stride</td><td>Free</td><td>Auto mileage, IRS log. Amazon offers Flex discounts inside it. Reviewers say it misses trips.</td></tr>
+    <tr><td>TripLog</td><td>Free; $59.99/yr</td><td>Fuel and MPG log; time tracking is +$4/mo.</td></tr>
+    <tr><td>Everlance</td><td>Free for 30 auto trips/mo; from $69.99/yr</td><td>Work-hours rules. Lists itself as a Flex partner.</td></tr>
+    <tr><td>MileIQ</td><td>Free for 40 drives/mo; $13.99/mo</td><td>Swipe each drive business or personal.</td></tr>
+    <tr><td>Driversnote</td><td>Free for 15 trips/mo; $11/mo</td><td>Auto mileage; optional $40 Bluetooth tag.</td></tr>
+    <tr><td>Hurdlr</td><td>$9.99/mo or $99.99/yr</td><td>Auto mileage on Premium.</td></tr>
+    <tr><td>Solo</td><td>Free; paid from $8/mo</td><td>Auto mileage on every plan.</td></tr>
+    <tr><td>Shift Pilot</td><td>$6.99/mo or $59.99</td><td>Automatic trip detection; doesn't name Flex.</td></tr>
+  </tbody>
+</table>
+<div class="card callout green"><p style="margin:0"><b>The gap:</b> none of the 14 apps states it splits a shift into home → station, route, and home leg with a time for each, across several stations. None ties that split to the home-office tax rule.</p></div>
+
+<h2>5. Getting it onto your iPhone with no weekly reinstall</h2>
+<p><b>Why there's a 7-day limit at all:</b> an app you install yourself is signed with an Apple ID. Apple's membership page says free Apple ID signatures "expire 7 days from issuance." Apple allows installs outside the App Store only in Brazil, Japan and the EU (Apple support page 118110, October 26, 2026), not the US. Every route below works within those rules. I checked each one.</p>
+
+<div class="card callout green"><span class="tag t-route">RECOMMENDED · FREE</span>
+  <h3>AltStore Classic with "Remote AltServer" (no computer needed)</h3>
+  <p>AltStore is a free app that renews the 7-day signature for you. Its release notes for version 2.3 (September 14, 2026) say it "Supports sideloading apps without a computer" and can "Install, refresh, and (de-)activate apps from anywhere with a WiFi connection." Version 2.3.1 (October 21, 2026) "Fixed background refresh not working." It supports iOS 26 and needs iOS 17.4 or later.</p>
+  <p><b>One-time setup at this Mac</b> (AltStore's macOS install guide and Remote AltServer page):</p>
+  <ul>
+    <li>Install AltServer (macOS 11 or later). Plug the phone in once, trust the Mac, and turn on "Show this iPhone when on WiFi" in Finder.</li>
+    <li>AltServer installs AltStore. You type your Apple ID and password into AltServer yourself; its guide says they are "sent only to Apple."</li>
+    <li>On the phone: trust your Apple ID in Settings → General → VPN &amp; Device Management, and turn on Developer Mode.</li>
+    <li>In AltStore's settings, tap "Set up Remote AltServer." Its guide then says "Pair with a PC"; iloader, a pairing tool that runs on macOS, makes that pairing file.</li>
+    <li>Install the free LocalDevVPN helper from the App Store. Its listing says "All traffic stays on-device." Your phone has no other VPN, so nothing clashes.</li>
+  </ul>
+  <p>After that, AltStore renews in the background whenever the phone is on Wi-Fi with LocalDevVPN connected. The Mac doesn't need to be on, and your Mac's NordVPN doesn't matter.</p>
+  <p class="small"><b>Limits and risks:</b></p>
+  <ul class="small">
+    <li>A free Apple ID allows 3 self-installed apps at a time.</li>
+    <li>AltStore's FAQ says it "will periodically wake up in the background and attempt to refresh," so renewal is attempted, not guaranteed.</li>
+    <li>Renewal goes through public "remote AltServers" that other people run. AltStore's page warns one can be "currently unavailable"; you can then pick another in settings. That page doesn't say what these servers receive.</li>
+    <li>Wi-Fi only, not cellular. AltStore's page lists "Connected to WiFi (not cellular)."</li>
+    <li>One App Store reviewer says LocalDevVPN must be opened again after the phone restarts, or "services relying on this app fail."</li>
+    <li>If a renewal is missed for 7 days, the app won't open until it's renewed. Your trips stay on the phone as long as you don't delete the app.</li>
+  </ul>
+  <p class="small"><b>Backup:</b> AltServer stays on the Mac after setup. If the public servers are down, the Mac can renew the app over home Wi-Fi. On Nov 21, with NordVPN connected, the Mac could not reach your own router ("No route to host"), so NordVPN would need pausing for that renewal.</p></div>
+
+<div class="grid two">
+  <div class="card"><span class="tag t-wait">BACKUP · FREE</span>
+    <h3>SideStore</h3>
+    <p>The same idea from another team. Its FAQ: "You only need a computer once during installation" and it "will periodically 'refresh' your apps in the background."</p>
+    <p class="small">iOS 26.4 broke its refresh in March 2026. On GitHub, the maintainer said a full fix needed "the new pairing type," and I found no confirmed fix since. The no-computer setup tool (SideInstaller) says it needs iOS 27.</p></div>
+  <div class="card"><span class="tag t-home">MOST RELIABLE · $99/YEAR</span>
+    <h3>Apple Developer Program</h3>
+    <p>$99 a year. No weekly renewal and no community tools. Two ways to use it:</p>
+    <ul>
+      <li><b>TestFlight:</b> Apple's page says "You can test a build for up to 90 days," so I'd send a fresh copy about 4 times a year.</li>
+      <li><b>Direct install:</b> runs up to a year. That figure comes from Apple's older guide and its forums, not a current Apple page.</li>
+    </ul>
+    <p>Also adds automatic iCloud backup of your trips.</p></div>
+</div>
+
+<table>
+  <colgroup><col style="width:30%"><col style="width:16%"><col style="width:54%"></colgroup>
+  <thead><tr><th>Other routes checked</th><th>Cost</th><th>Why not</th></tr></thead>
+  <tbody>
+    <tr><td>Xcode reinstall from this Mac</td><td>Free</td><td>Works over Wi-Fi after one cable pairing, but someone must re-run it every 7 days.</td></tr>
+    <tr><td>AltStore renewed only by the Mac</td><td>Free</td><td>Kept as the backup. The Mac must be awake with AltServer running each week, and NordVPN on the Mac blocks home Wi-Fi devices as it's set today.</td></tr>
+    <tr><td>Signing sites (Scarlet, ESign, certificate sellers)</td><td>Free to paid</td><td>They use shared business certificates that Apple revokes, and then every app signed with one stops opening. A stranger would also sign the app that holds your GPS and tax records.</td></tr>
+    <tr><td>App Store unlisted or Business Manager</td><td>$99/yr and up</td><td>Needs full App Review or a registered company. Too heavy for one driver's app.</td></tr>
+    <tr><td>Website app (home-screen shortcut)</td><td>Free</td><td>Can't track GPS with the screen off. WebKit bug 193946 is closed "RESOLVED LATER."</td></tr>
+  </tbody>
+</table>
+<div class="card callout blue">
+  <h3>What the free route changes in the app</h3>
+  <ul>
+    <li><b>Background GPS works on a free Apple ID.</b> An Apple engineer (forum thread 787026): background location "does not require any specific entitlement and never has."</li>
+    <li><b>iCloud backup does not.</b> An Apple engineer (thread 811929): "Push notifications and iCloud capabilities are part of Apple Developer Program membership." So the app saves a backup file to your iPhone's Files app after every shift. Files can sync to iCloud Drive on its own.</li>
+    <li><b>Each route needs two phone settings, turned on once:</b> Developer Mode, and "trust" for the app.</li>
+  </ul>
+</div>
+
+<h2>6. Making the tracking reliable</h2>
+<table>
+  <colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+  <thead><tr><th>Risk</th><th>What the sources say, and what the app does</th></tr></thead>
+  <tbody>
+    <tr><td><b>iPhone pauses GPS at stops</b></td><td>On by default. Apple's example is "if the user stops for food," and restarting is "your responsibility." With dozens of delivery stops, <b>the app switches this pause off.</b></td></tr>
+    <tr><td><b>App closed in the background</b></td><td>The app turns on Apple's "background activity session" at Start shift. A cheap backup wake-up can relaunch it after it's been closed: Apple says that wake-up comes at movement of "500 meters or more," at most every five minutes.</td></tr>
+    <tr><td><b>You swipe the app away</b></td><td>Developers report that on iOS 26 a swiped-away app is not relaunched. <b>Rule for you: don't swipe it away during a shift.</b></td></tr>
+    <tr><td><b>Station and home circles</b></td><td>Apple: you must cross the edge and stay past it "for at least 20 seconds." For testing, assume about "200 meters." It is "significantly less accurate" with Wi-Fi off. So circles of 200 m or more, with Wi-Fi and Background App Refresh left on. Apple allows 20 circles per app.</td></tr>
+    <tr><td><b>Flex app also using GPS</b></td><td>The phone shares one GPS for all apps. No source shows apps interfering, but it will be tested on a real shift with Flex running.</td></tr>
+    <tr><td><b>Battery</b></td><td>Apple publishes no numbers. One maker's own test (INRIX) went from 100% to 96% over a 30-minute drive. Amazon's FAQ already suggests a charger or power bank. Battery use will be measured on your phone.</td></tr>
+    <tr><td><b>Miles vs. odometer</b></td><td>Only app makers have published tests, scoring 91–99% (Upper, a competitor, testing its rivals). Raw GPS tends to read long at fast sampling (Ranacher et al.). The app drops low-accuracy points and ignores jitter while parked, then gets checked against your odometer.</td></tr>
+  </tbody>
+</table>
+
+<h2>7. Build phases</h2>
+<ol class="phases">
+  <li><b>Setup at this Mac (once).</b> Install AltServer on the Mac, plug the phone in once, install AltStore, turn on Developer Mode, pair the phone, install LocalDevVPN and set up Remote AltServer. Draw circles for home and each station, and enter your car's year, make and model. <span class="small">You sign in to your Apple ID yourself; I never type your password.</span></li>
+  <li><b>Mileage core.</b> Start shift, the three legs, the mile counter, and per-leg times.<br><span class="small">Check: one real shift against your odometer, with the gap reported in miles, plus battery used per hour.</span></li>
+  <li><b>Automatic legs.</b> Each station circle closes leg 1 and the home circle closes leg 3. Wait time is captured. Works across all your stations.<br><span class="small">Check: a shift where you only tap Start shift and Last drop done.</span></li>
+  <li><b>Money.</b> Block pay (pre-filled from the offer) plus tips, a fill-up log that gives real MPG and price, tolls and parking, gas cost per shift, and profit per hour after gas.</li>
+  <li><b>Tax report.</b> An IRS-style log by date, leg, miles, place and purpose, at 72.5¢ or 76¢ by date. Home legs are labeled under the home-office rule. Exports to CSV and PDF.</li>
+  <li><b>Safety net.</b> An automatic backup file after every shift, and a warning if GPS was off during a shift.</li>
+</ol>
+<div class="card callout"><p style="margin:0"><b>Until the app is ready:</b> 2026 ends in about six weeks, and the IRS wants records made at the time of the drive. Stride is free, and Amazon already links to it for Flex discounts. It can log your miles meanwhile.</p></div>
+
+<h2>8. Decisions</h2>
+<div class="q"><b class="h">iPhone. <span class="check">Decided Nov 20, 2026.</span></b></div>
+<div class="q"><b class="h">Start free, decide on $99 later. <span class="check">Decided Nov 20, 2026.</span></b> Route: AltStore Remote AltServer (no computer), no weekly plug-in; the Mac is the backup. <span class="check">Chosen Nov 21, 2026.</span></div>
+<div class="q"><b class="h">Home office: yes. <span class="check">Decided Nov 20, 2026.</span></b> Both home legs will be labeled under the home-office rule.</div>
+<div class="q"><b class="h">Two or more stations. <span class="check">Decided Nov 20, 2026.</span></b></div>
+<div class="q"><b class="h">Your iPhone: iPhone 12 Pro on iOS 27.2.1. <span class="check">Nov 21, 2026.</span></b> Meets AltStore's 17.4 minimum and Flex's iOS 17 minimum.</div>
+<div class="q"><b class="h">Build first, pick the renewal route when the app is finished. <span class="check">Decided Nov 21, 2026.</span></b> AltServer 1.8.4 failed Apple ID sign-in on this Mac with "HTTP 503," an open AltStore bug (GitHub issues 1842 and 1871). While building, test copies go on the phone straight from Xcode with your free Apple ID; each lasts 7 days. Backups if AltStore isn't fixed by then: Sideloadly (Mac must be awake on home Wi-Fi) or the $99 program.</div>
+<div class="q"><b class="h">Progress, Nov 21, 2026.</b> Phase 2 first version is on your iPhone (Flex Miles 0.1, expires Nov 28 at 1:11 PM PT). In the simulator, a measured test drive counted 2,876 m against a true 2,880 m. A real drive against your odometer is still to do.</div>
+<div class="q"><b class="h">Phase 3 added, Nov 21, 2026 (your requests).</b> On your iPhone now:
+  <ul>
+    <li><b>Settings screen</b> (gear, top right): set home and add or delete stations, by address search or "Use my current location." Station names can be edited.</li>
+    <li><b>Automatic legs:</b> stopping 20 seconds within 200 m of a saved station ends Home → Station and records the station. Driving 300 m away starts the next leg. Stopping 20 seconds within 150 m of home ends the shift. The buttons stay as a backup.</li>
+    <li><b>Station → First drop</b> leg, with an on/off switch in Settings (on by default). You tap "At first drop."</li>
+    <li><b>Cancel shift</b>, with a confirm step, for test runs.</li>
+    <li><b>App icon:</b> design 3, "Road in a pin," your pick.</li>
+  </ul>
+  Tested in the simulator: home and station set, search, rename, delete, automatic arrival, leaving and ending at home, cancel. Not yet tested on a real drive.</div>
+<div class="q"><b class="h">Phase 4 (money) added, Nov 21, 2026.</b> On your iPhone now:
+  <ul>
+    <li><b>Each shift:</b> block start and end times (set to the minute, your call), block pay, tips, tolls and parking. Fill them in during or after the shift.</li>
+    <li><b>What the block made:</b> block pay per hour (pay ÷ block length, like the offer), earned, gas cost estimate, profit, and profit per hour from leaving the station to the last drop (changed from door to door on Nov 21, your request; the drive to the station, the wait and the drive home don't count, but their gas still comes out of profit). Past shifts show profit in the list. The Gas screen has a "How gas cost works" box (formula, where the price and MPG come from, and a "full-tank fill-ups logged: N of 2" count); the profit footnote says when the EPA rating is still in use; the fill-up form explains the full-tank switch. Added Nov 21 because the app will be given to other drivers.</li>
+    <li><b>Your car:</b> 2020 Nissan Pathfinder 4WD is the default (EPA 22 MPG combined, fueleconomy.gov vehicle 42084). Anyone can pick their own year, make, model and engine in Settings.</li>
+    <li><b>Gas log</b> (fuel pump, top right): date, gallons, total paid, odometer, full tank or not. Two full-tank fill-ups give your real MPG, which then replaces the EPA figure. Each shift uses the price from your last fill-up before it.</li>
+  </ul>
+  Tested in the simulator: car picker, block times, pay, profit math (checked by hand), fill-ups and real MPG. Not yet tested with a real block.</div>
+<div class="q"><b class="h">Upcoming blocks added, Nov 21, 2026 (your request).</b> Enter each accepted block ahead of time: date, start, end, pay and station. Start shift picks the block starting within 6 hours (or already under way) closest to now, shows it above the button, and fills in the shift's block times, pay and station ("Heading to …"). Cancel shift puts the block back on the list. Tested in the simulator, including cancel. The block form also has "Add new station": the new station is saved to Settings and picked for that block.</div>
+<div class="q"><b class="h">App Store work started, Nov 22, 2026 (your request; the app will go to other drivers).</b> Done: a first-launch welcome screen (what the app does, location used only during a shift, data stays on the phone) shown before the location question; a privacy policy inside the app (Settings → About). Tested in the simulator; not yet on your iPhone (it wasn't on the Mac's Wi-Fi). Seller decided Nov 22 (your words: "A company name. Let's use my solorender company"): enroll as the organization Solorender, Inc., which needs its D-U-N-S number and a solorender.com work email. Still to do: a public web address for the privacy policy and support page, the $99 Apple Developer Program (you pay it yourself), a battery check on a real shift, screenshots and the store listing, then Apple review. Google Play comes later and needs an Android version.</div>
+
+<div class="q"><b class="h">Two blocks in a day, and all shifts during a shift, Nov 22, 2026 (your request).</b> After "Last drop done" there is now a second button, "Going to another block". It ends this block at its last drop. Then it starts the next block: the drive from the last drop to the next station is its first part ("Last stop → Station") and counts for that block. If you entered the next block ahead of time, its times and pay come with it. A new button at the top left opens All shifts, any time, even during a shift. Both tested in the simulator; not yet on your iPhone (no installing during a shift).</div>
+
+<div class="q"><b class="h">Public support and privacy pages, Nov 22, 2026.</b> Address decided (your words: "flexmiles.solorender.com… I agree"). Built in the Website folder: a support page (how a shift works, common questions, contact email) and the privacy policy, same wording as the app. Checked at phone and desktop width. Not published yet: publishing needs your one-time Cloudflare sign-in approval, and support@solorender.com hasn't been checked as a working inbox.</div>
+
+<h2>Still not confirmed</h2>
+<ul class="small">
+  <li>The exact length of a $99 direct install (one year). Apple's current pages don't state it; the figure comes from Apple's older guide and forums.</li>
+  <li>Whether SideStore's iOS 26.4 refresh problem is fixed.</li>
+  <li>What the public remote AltServers receive. AltStore's page doesn't say.</li>
+  <li>Whether the Mac backup works with NordVPN paused. Tested during setup.</li>
+  <li>Battery use and mileage accuracy on <i>your</i> phone and car. No independent study exists, so phase 2 measures both.</li>
+  <li>How fast the station circles trigger in seconds. Apple gives no figure, so phase 3 measures it.</li>
+</ul>
+<p class="small">This plan is not tax advice. Have a tax preparer confirm that your home office qualifies.</p>
+
+<h2>Sources (all read November 20, 2026)</h2>
+<ul class="src">
+  <li>IRS Rev. Rul. 99-7, in the Internal Revenue Bulletin: <a href="https://www.irs.gov/pub/irs-irbs/irb99-05.pdf">irs.gov/pub/irs-irbs/irb99-05.pdf</a></li>
+  <li>IRS Pub 587, home office test: <a href="https://www.irs.gov/publications/p587">irs.gov/publications/p587</a> · Pub 463: <a href="https://www.irs.gov/publications/p463">irs.gov/publications/p463</a></li>
+  <li>IRS rates table: <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">irs.gov standard mileage rates</a> · Announcement 2026-11: <a href="https://www.irs.gov/irb/2026-29_irb">irs.gov/irb/2026-29_irb</a></li>
+  <li>Amazon Flex FAQ: <a href="https://flex.amazon.com/faq">flex.amazon.com/faq</a> · Fuel post: <a href="https://flex.amazon.com/blog/fuel-price-support-savings">fuel-price-support-savings</a> · November 2026 cash back: <a href="https://flex.amazon.com/blog/cash-back-fuel-groceries-november-2026">cash-back-fuel-groceries-november-2026</a> · Earnings: <a href="https://flex.amazon.com/blog/its-now-easier-to-see-and-track-your-earnings-in-the-amazon-flex-app">earnings post</a></li>
+  <li>Everlance Flex guide: <a href="https://www.everlance.com/gig-guides/amazon-flex-tax-deductions">everlance.com</a></li>
+  <li>Apple: <a href="https://support.apple.com/en-us/118110">alternative distribution (118110)</a> · <a href="https://developer.apple.com/support/compare-memberships/">free vs paid membership</a> · <a href="https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview">TestFlight 90 days</a> · <a href="https://developer.apple.com/documentation/corelocation/cllocationmanager/pauseslocationupdatesautomatically">GPS pausing</a> · <a href="https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/LocationAwarenessPG/RegionMonitoring/RegionMonitoring.html">geofence behavior</a> · <a href="https://developer.apple.com/forums/thread/787026">background location on free accounts</a> · <a href="https://developer.apple.com/forums/thread/811929">iCloud needs paid membership</a></li>
+  <li>AltStore: <a href="https://faq.altstore.io/release-notes/altstore">release notes (2.3, 2.3.1)</a> · <a href="https://faq.altstore.io/altstore-classic/altserver">AltServer</a> · <a href="https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos">macOS install guide</a> · <a href="https://faq.altstore.io/altstore-classic/remote-altservers">Remote AltServers</a> (read Nov 21) · <a href="https://apps.apple.com/us/app/localdevvpn/id6755608044">LocalDevVPN listing</a> · SideStore: <a href="https://docs.sidestore.io/docs/faq">FAQ</a> · <a href="https://github.com/SideStore/SideStore/issues/1222">iOS 26.4 issue</a></li>
+  <li>App listings: <a href="https://apps.apple.com/us/app/id6769524110">MileShield</a>, <a href="https://apps.apple.com/us/app/id6784480071">Copilot for Flex</a>, <a href="https://apps.apple.com/us/app/id1215991382">Gridwise</a>, <a href="https://apps.apple.com/us/app/id6777765956">MilesPro</a>, <a href="https://apps.apple.com/app/id6769939737">FlexLogPro</a>, <a href="https://apps.apple.com/us/app/id6759722967">FlexTrackr</a>, <a href="https://apps.apple.com/us/app/stride-mileage-tax-tracker/id1041591359">Stride</a>, <a href="https://apps.apple.com/app/id951737201">Hurdlr</a>; pricing pages: <a href="https://www.triplog.net/pricing/">TripLog</a>, <a href="https://www.everlance.com/pricing">Everlance</a>, <a href="https://www.mileiq.com/pricing">MileIQ</a>, <a href="https://www.driversnote.com/pricing">Driversnote</a>, <a href="https://www.worksolo.com/pricing">Solo</a></li>
+  <li>Gas and MPG: <a href="https://www.eia.gov/opendata/">EIA open data</a> · <a href="https://www.fueleconomy.gov/feg/ws/index.shtml">fueleconomy.gov web services</a></li>
+  <li>Battery and accuracy: <a href="https://inrix.com/blog/real-time-traffic-alerts-and-minimal-battery-drain">INRIX battery test</a> · <a href="https://www.upperinc.com/blog/best-mileage-tracking-apps/">Upper accuracy test</a> · <a href="https://arxiv.org/abs/1504.04504v2">Ranacher et al.</a> · <a href="https://bugs.webkit.org/show_bug.cgi?id=193946">WebKit bug 193946</a></li>
+</ul>
+
+</div>
+</body>
+</html>
