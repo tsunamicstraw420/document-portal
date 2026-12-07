@@ -1,0 +1,39 @@
+<h1>Putting Pops Book on Cloudflare Pages</h1>
+<h2>Live now (2026-12-03)</h2>
+<ul>
+<li>Address: <strong>https://bookwithmouse.pages.dev/</strong></li>
+<li>Cloudflare Pages project: <code>bookwithmouse</code> (classic Pages), in &quot;Eddie.barna@gmail.com&#x27;s Account&quot;.</li>
+<li>Uploaded with Wrangler 4.171.0. All 333 files were checked live: every one loads, at the same size as the local copy. Both videos play, and the book turns pages.</li>
+<li>To upload a changed <code>site</code> folder again, run this from the <code>pops-book-mirror</code> folder:</li>
+</ul>
+<pre class='code'><code>npx wrangler pages deploy site --project-name bookwithmouse --branch main</code></pre>
+<ul>
+<li>Change history: this folder is a git repository, backed up to the <strong>private</strong> GitHub repo https://github.com/tsunamicstraw420/bookwithmouse (made 2026-12-03). After every change, commit with a note saying what changed and why, then <code>git push</code>. <code>pops-book-site.zip</code> and <code>originals/</code> are left out on purpose (<code>.gitignore</code>): too big, and kept on this Mac.</li>
+<li>Wrangler 4.171 tries to make <strong>new</strong> projects as Cloudflare Workers instead of Pages, and that failed here. The project was made once with <code>npx wrangler pages project create bookwithmouse --production-branch main --force</code>. Now that it exists, <code>--force</code> isn&#x27;t needed again.</li>
+<li>Names: Cloudflare refused <code>Book_with_a_mouse</code> and allows only lowercase letters, numbers, underscores and dashes. Eddie chose <code>bookwithmouse</code>.</li>
+<li>Run Wrangler from this folder only for the upload command above. Other Wrangler commands can leave a <code>wrangler.jsonc</code> file and a <code>.wrangler</code> folder behind here.</li>
+</ul>
+<p>The <code>site</code> folder is the whole book. <code>index.html</code> (the dedication page) is at its top. Every link inside it is relative, so it works on any web address.</p>
+<h2>Size limits: all clear</h2>
+<p>Cloudflare Pages refuses any single file over <strong>25 MiB</strong>. The two book videos were over that, so they were made smaller (see REPORT.md). The largest file now is 21.9 MiB.</p>
+<p>Pages&#x27; other limit is <strong>20,000 files</strong> per site. The book has 333 files, so it fits easily.</p>
+<p>The full-size original videos are in <code>originals/</code>, outside <code>site</code>. Do not upload that folder.</p>
+<h2>Way A: drag and drop in the Cloudflare dashboard</h2>
+<ol>
+<li>Log in at dash.cloudflare.com.</li>
+<li>Go to <strong>Workers &amp; Pages</strong> &gt; <strong>Create</strong> &gt; <strong>Pages</strong> &gt; <strong>Upload assets</strong>.</li>
+<li>Name the project (for example <code>pops-book</code>) and click <strong>Create project</strong>.</li>
+<li>Drag the <code>site</code> folder (or the <code>pops-book-site.zip</code>) onto the upload box.</li>
+<li>Click <strong>Deploy site</strong>. You get an address like <code>pops-book.pages.dev</code>.</li>
+</ol>
+<h2>Way B: one command in Terminal</h2>
+<p>Needs Node.js installed. Run this from the <code>pops-book-mirror</code> folder:</p>
+<pre class='code'><code>npx wrangler pages deploy site --project-name pops-book</code></pre>
+<p>The first time, it opens a browser window to log in to Cloudflare.</p>
+<h2>Add your own web address</h2>
+<p>In the Pages project: <strong>Custom domains</strong> &gt; <strong>Set up a custom domain</strong>, type the address, and follow the steps. If the domain is already on Cloudflare, it connects itself in a few minutes.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Cloudflare Pages shortens <code>book-page-eng.html</code> to <code>book-page-eng</code>. Old links still work; they are forwarded automatically.</li>
+<li><code>site/_headers</code> tells browsers to keep pictures, fonts and PDFs cached, so repeat visits load faster. It does not change how the book looks.</li>
+</ul>

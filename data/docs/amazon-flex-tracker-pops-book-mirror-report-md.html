@@ -1,0 +1,74 @@
+<h1>Pops Book offline copy: report</h1>
+<p>Copied on 2026-11-27 from <code>https://protofy.amgdigitalagency.com/eugenbook/index.html</code>.</p>
+<h2>What is in the copy</h2>
+<ul>
+<li><strong>2 web pages:</strong> <code>index.html</code> (the dedication page with the English / Română buttons) and <code>book-page-eng.html</code> (the book itself).</li>
+<li><strong>136 book pages</strong> inside <code>book-page-eng.html</code>, turned with the page-flip effect (counted in the browser).</li>
+<li><strong>333 files, 142 MB</strong> in total (zip: 135 MiB):</li>
+<li>257 pictures (190 JPG, 65 PNG, 1 JPEG, 1 WebP)</li>
+<li>2 videos (MP4)</li>
+<li>26 PDFs</li>
+<li>33 font files (27 Poppins files copied from Google Fonts, 5 Font Awesome, 1 Brush Script)</li>
+<li>7 scripts, 5 style sheets, 1 <code>_headers</code> file for Cloudflare</li>
+<li>No link points back to the old address any more. The one direct link (the &quot;God&quot; PDF) now points to the local copy.</li>
+<li>The Poppins font and the old-browser helper (html5shiv) used to come from outside servers. They are now local files.</li>
+</ul>
+<h2>The two big videos were made smaller (Eddie chose this, 2026-11-27)</h2>
+<p>Cloudflare Pages refuses any single file over 25 MiB, and two of the book&#x27;s videos were over that. Both were re-saved smaller on this Mac. They keep the same name, the same place, the same length, the same picture size and their sound.</p>
+<table><thead><tr><th>File</th><th>Before</th><th>After</th><th>Length</th><th>Picture</th></tr></thead><tbody><tr><td><code>images/billy2.mp4</code></td><td>48.1 MiB</td><td>21.9 MiB</td><td>5 min 5 s</td><td>1280×720 (kept)</td></tr><tr><td><code>images/Untitled.mp4</code></td><td>31.8 MiB</td><td>21.8 MiB</td><td>7 min 46 s</td><td>768×432 (kept)</td></tr></tbody></table>
+<ul>
+<li>The full-size originals are kept in <code>originals/</code>, outside the site folder.</li>
+<li>Before/after still frames are in <code>video-compare/</code>: 3 moments per video, each with a <code>_before</code> and <code>_after</code> picture.</li>
+<li>At 2× zoom, billy2 is slightly softer and Untitled looks the same.</li>
+<li>Both videos play inside the book in a browser. No file in <code>site/</code> is over 25 MiB now.</li>
+</ul>
+<h2>Files that failed to download</h2>
+<p>All of these are also missing on the original site (its server answers &quot;not found&quot;). So the copy looks exactly like the original.</p>
+<ul>
+<li>Book pictures: <code>images/natral-1.png</code>, <code>iamges/among.png</code> (a typo in the book&#x27;s own link), <code>images/thankss.jpg</code></li>
+<li><code>images/charl_kau_img.jpg</code> downloaded, but on the original site it is a saved web page with a <code>.jpg</code> name, not a picture, so it shows as broken there too. The copy is byte-for-byte the same as the original (found 2026-12-03).</li>
+<li>A video fallback: <code>movie.ogg</code> (the browser plays the MP4 instead, so nothing visible is lost)</li>
+<li>Page-flip decorations from the flip library: <code>css/images/shadow.png</code>, <code>shadow-top-forward.png</code>, <code>shadow-top-back.png</code>, <code>arrow-next.png</code>, <code>arrow-prev.png</code>, <code>openhand.cur</code>, <code>closedhand.cur</code></li>
+<li>Unused icon fonts from leftover template code: <code>glyphicons-halflings-<em></code> (5 files), <code>css/fonts/slick.</em></code> (4 files), <code>css/ajax-loader.gif</code></li>
+</ul>
+<h2>Things that still need the internet</h2>
+<p>These are outside services. They cannot be copied, and they work the same on any web address:</p>
+<ul>
+<li><strong>94 embedded videos and widgets:</strong> YouTube (86), TED talks (2), Wikimedia Commons (2), Comedy Central, Facebook video, Australian Open, getsetgoweb.com.</li>
+<li><strong>Maps:</strong> 1 Google map, 2 Bing maps.</li>
+<li><strong>Twitter/X:</strong> the widget script that shows embedded tweets.</li>
+<li><strong>Google Translate:</strong> the &quot;Română&quot; button and the &quot;Select Language&quot; list use Google&#x27;s live translator.</li>
+<li><strong>About 580 clickable links</strong> to outside sites (Wikipedia, YouTube, news sites and so on). They open in a new tab, as they do on the original.</li>
+</ul>
+<p>No analytics, tracking, forms or sign-ups were found.</p>
+<h2>How I checked it</h2>
+<ol>
+<li>Downloaded every file the pages, style sheets and scripts point to. I kept looping until nothing new turned up.</li>
+<li>Ran a local web server and asked it for all 356 local references. 333 load fine. The other 23 are exactly the list above that is missing on the original too.</li>
+<li>Opened the copy in a real browser:</li>
+</ol>
+<ul>
+<li>Both pages draw correctly.</li>
+<li>The book opens with all 136 pages.</li>
+<li>Turning pages works (pages 1–2 to 3–4).</li>
+<li>The Poppins font loads from the local copy.</li>
+<li>Both MP4 videos play, before and after they were made smaller.</li>
+<li>The dedication page made no requests to any other server.</li>
+</ul>
+<ol>
+<li>Romanian translation: <strong>works on the live copy</strong> (checked 2026-12-03 in Eddie&#x27;s Chrome at bookwithmouse.pages.dev). After clicking &quot;Română&quot;, the book showed &quot;Înapoi la pagina principală&quot;, &quot;PARTEA I&quot;. It can take more than 10 seconds to appear; a check at 10 seconds still showed English. Claude&#x27;s built-in test browser blocks Google&#x27;s translator, so it always stays English there. That is a limit of the test browser, not the site.</li>
+<li>Google&#x27;s &quot;Translated to: Romanian / Show original&quot; bar: the copied site hid it with three style lines (labelled &quot;Hide the Google Translate toolbar banner&quot;), the same as the original site. Eddie&#x27;s dad asked for it back, so those lines were removed from <code>book-page-eng.html</code> on 2026-12-03 and re-uploaded. Checked live in Eddie&#x27;s Chrome: the bar shows when the book is in Romanian, &quot;Show original&quot; switches to English and &quot;Translate&quot; switches back; the plain English book shows no bar.</li>
+</ol>
+<h2>To discuss with Dad later (Eddie, 2026-12-03: leave as is for now)</h2>
+<ul>
+<li><strong>Blue hover highlight in the Romanian version.</strong> When the book is translated, moving the mouse over text highlights a sentence or two in light blue with a shadow. It is Google Translate&#x27;s own &quot;this came from that English sentence&quot; marker, not a fault in the book. <code>css/style.css</code> has an old rule meant to make it see-through (<code>.goog-text-highlight</code>), but Google has renamed its highlight (seen live as <code>VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q</code>), so the rule no longer matches. Fix if wanted: one CSS rule making translated <code>&lt;font&gt;</code> highlights transparent. Ask Dad whether he wants it removed or kept.</li>
+</ul>
+<h2>Faster loading (2026-12-03, live)</h2>
+<p>Measured in Eddie&#x27;s Chrome on the live site before the change: the book page arrived in 0.24 s, but the browser then downloaded 222 pictures (40 MB) for all 136 pages at once, and the book wasn&#x27;t ready to show for 9.0 s (still loading after 15 s). Romanian appeared roughly 20 s after opening.</p>
+<p>Three changes to <code>book-page-eng.html</code> (the look of the open book is unchanged):</p>
+<ol>
+<li>Every picture (<code>&lt;img&gt;</code>) got <code>loading=&quot;lazy&quot;</code>: a picture loads only when its page is open or next. The flip plugin fully hides all other pages, so their pictures wait.</li>
+<li>All 97 embedded YouTube/other players now start as <code>data-src</code>, so none load until their box is opened (the existing loader at the bottom of the page fills them in on open).</li>
+<li><code>#mybook</code> stays hidden until the flip plugin has set it up, so the long unformatted book no longer flashes on screen.</li>
+</ol>
+<p>After, first visit at a fresh address: book ready at 2.5 s, Romanian at 5.9 s; 31 pictures (4.4 MB) on opening. Checked: page turns to 5, 41, 81, 89, 121, 133; pictures show on picture pages; a YouTube box loads and shows its video; the &quot;Show original&quot; bar still shows. The pre-change page is in git history.</p>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+	<meta charset="utf-8">
+	<meta content="IE=edge" http-equiv="X-UA-Compatible">
+	<meta content="width=device-width, initial-scale=1" name="viewport">
+	<title>Book</title>
+	<link href="css/all.css" rel="stylesheet">
+	<link href="css/style.css" rel="stylesheet">
+	<link href="css/poppins.css"
+		rel="stylesheet">
+	<style>
+		.readmore-btn {
+			display: inline-flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			line-height: 1.3;
+		}
+
+		/* ---------- Custom translate button ---------- */
+		.lang-open-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			margin-top: 15px;
+			padding: 10px 22px;
+			border: 0;
+			border-radius: 6px;
+			background: none;
+			color: #000;
+			font-family: 'Poppins', sans-serif;
+			font-size: 15px;
+			cursor: pointer;
+			position: absolute;
+			transform: translate(-69%, -169%);
+			border: 1px solid #000;
+		}
+
+		.lang-open-btn:hover {
+			text-decoration: underline;
+		}
+
+		/* ---------- Modal ---------- */
+		.lang-modal {
+			position: fixed;
+			inset: 0;
+			z-index: 9999;
+			display: none;
+			align-items: center;
+			justify-content: center;
+			background: rgba(0, 0, 0, .55);
+			padding: 15px;
+		}
+
+		.lang-modal.open {
+			display: flex;
+		}
+
+		.lang-modal-box {
+			width: 100%;
+			max-width: 760px;
+			max-height: 85vh;
+			display: flex;
+			flex-direction: column;
+			background: #fff;
+			border-radius: 10px;
+			overflow: hidden;
+			font-family: 'Poppins', sans-serif;
+			color: #222;
+		}
+
+		.lang-modal-head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 14px 18px;
+			border-bottom: 1px solid #e5e5e5;
+		}
+
+		.lang-modal-head h4 {
+			margin: 0;
+			font-size: 18px;
+		}
+
+		.lang-close {
+			border: 0;
+			background: none;
+			font-size: 26px;
+			line-height: 1;
+			cursor: pointer;
+		}
+
+		.lang-search {
+			margin: 12px 18px;
+			padding: 10px 12px;
+			border: 1px solid #ccc;
+			border-radius: 6px;
+			font-size: 15px;
+			font-family: inherit;
+		}
+
+		.lang-list {
+			list-style: none;
+			margin: 0;
+			padding: 0 18px 18px;
+			overflow-y: auto;
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+			gap: 6px;
+		}
+
+		.lang-list li {
+			padding: 9px 12px;
+			border-radius: 6px;
+			cursor: pointer;
+			font-size: 14px;
+		}
+
+		.lang-list li:hover {
+			background: #e8f0fe;
+			color: #1a73e8;
+		}
+
+		.lang-list li.hidden {
+			display: none;
+		}
+
+		/* hidden google element (not used on this page) */
+		.skiptranslate iframe,
+		.goog-te-banner-frame {
+			display: none !important;
+		}
+
+		body {
+			top: 0 !important;
+		}
+	</style>
+</head>
+
+<body>
+	<!--About Sec Start-->
+	<section class="main-sec">
+		<div class="container">
+			<div class="row">
+				<div id="book-main">
+					<div class="eng">
+						<h3 class="main_heading_home">
+							<span class="comma_home">“</span>WELL, OF COURSE I WOULD HAVE BEEN BORN, IF ... I KNEW!”
+						</h3>
+						<h5>
+							<strong>This book is dedicated to grandchildren:</strong>
+						</h5>
+						<p>EJ. [Edmond-Joseph]</p>
+						<p>Lil Raz [Răzvan-Alexander]</p>
+						<p>Ethan [Ethan-Vasile]</p>
+						<p>Ducu [Nathan-Radu]</p>
+						<p>and Indica [Indica-Haritina]</p>
+						<p>and their <strong>grandmother Angela</strong> who helped them be who they are </p>
+						<h3>AND</h3>
+						<p>to my father <b class="new_fonthome">Vasile</b> who <i>made me</i> who I am today </p>
+						<div class="book-ink">
+							<a href="book-page-eng.html" class="readmore-btn" data-lang="en">English</a>
+
+						</div>
+					</div>
+					<div class="eng-2">
+						<h3 class="main_heading_home">
+							<span class="comma_home">“</span>PĂI, BINEÎNŢELES CĂ M - AŞ FI NĂSCUT, DACĂ … AŞ FI ŞTIUT!”
+						</h3>
+						<h5>
+							<strong>Cartea-i dedicată nepoţilor mei:</strong>
+						</h5>
+						<p>E.J. [Edmond-Joseph]</p>
+						<p>Lil Raz [Răzvan-Alexander]</p>
+						<p>Ethan [Ethan-Vasile]</p>
+						<p>Ducu [Nathan-Radu] </p>
+						<p>şi Indica [Indica-Haritina]</p>
+						<p>şi bunicii lor Angela care i-a ajutat să fie cine sunt</p>
+						<br />
+						<h3>ŞI</h3>
+						<p>tatălui meu <b class="new_fonthome">Vasile</b> care <i>m-a făcut</i> cine sunt azi </p>
+						<div class="book-ink">
+							<a href="book-page-eng.html" class="readmore-btn" data-lang="ro">
+								<span>Română</span>
+								<span>(English traducere)</span>
+							</a>
+						</div>
+
+						<!-- Custom translate button (replaces google_translate_element) -->
+						<button type="button" class="lang-open-btn" id="openLangModal">
+							🌐 <span>Select Language</span>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!--About Sec End-->
+
+	<!-- Language Modal -->
+	<div class="lang-modal" id="langModal" aria-hidden="true">
+		<div class="lang-modal-box" role="dialog" aria-modal="true" aria-label="Select Language">
+			<div class="lang-modal-head">
+				<h4>Select Language</h4>
+				<button type="button" class="lang-close" id="closeLangModal" aria-label="Close">&times;</button>
+			</div>
+			<input type="text" class="lang-search" id="langSearch" placeholder="Search language...">
+			<ul class="lang-list" id="langList"></ul>
+		</div>
+	</div>
+
+	<script>
+		// Same language list as Google Translate
+		var LANGUAGES = [
+			["af", "Afrikaans"], ["sq", "Albanian"], ["am", "Amharic"], ["ar", "Arabic"], ["hy", "Armenian"],
+			["as", "Assamese"], ["ay", "Aymara"], ["az", "Azerbaijani"], ["bm", "Bambara"], ["eu", "Basque"],
+			["be", "Belarusian"], ["bn", "Bengali"], ["bho", "Bhojpuri"], ["bs", "Bosnian"], ["bg", "Bulgarian"],
+			["ca", "Catalan"], ["ceb", "Cebuano"], ["ny", "Chichewa"], ["zh-CN", "Chinese (Simplified)"],
+			["zh-TW", "Chinese (Traditional)"], ["co", "Corsican"], ["hr", "Croatian"], ["cs", "Czech"],
+			["da", "Danish"], ["dv", "Dhivehi"], ["doi", "Dogri"], ["nl", "Dutch"],
+			["eo", "Esperanto"], ["et", "Estonian"], ["ee", "Ewe"], ["tl", "Filipino"], ["fi", "Finnish"],
+			["fr", "French"], ["fy", "Frisian"], ["gl", "Galician"], ["ka", "Georgian"], ["de", "German"],
+			["el", "Greek"], ["gn", "Guarani"], ["gu", "Gujarati"], ["ht", "Haitian Creole"], ["ha", "Hausa"],
+			["haw", "Hawaiian"], ["iw", "Hebrew"], ["hi", "Hindi"], ["hmn", "Hmong"], ["hu", "Hungarian"],
+			["is", "Icelandic"], ["ig", "Igbo"], ["ilo", "Ilocano"], ["id", "Indonesian"], ["ga", "Irish"],
+			["it", "Italian"], ["ja", "Japanese"], ["jw", "Javanese"], ["kn", "Kannada"], ["kk", "Kazakh"],
+			["km", "Khmer"], ["rw", "Kinyarwanda"], ["gom", "Konkani"], ["ko", "Korean"], ["kri", "Krio"],
+			["ku", "Kurdish (Kurmanji)"], ["ckb", "Kurdish (Sorani)"], ["ky", "Kyrgyz"], ["lo", "Lao"],
+			["la", "Latin"], ["lv", "Latvian"], ["ln", "Lingala"], ["lt", "Lithuanian"], ["lg", "Luganda"],
+			["lb", "Luxembourgish"], ["mk", "Macedonian"], ["mai", "Maithili"], ["mg", "Malagasy"],
+			["ms", "Malay"], ["ml", "Malayalam"], ["mt", "Maltese"], ["mi", "Maori"], ["mr", "Marathi"],
+			["mni-Mtei", "Meiteilon (Manipuri)"], ["lus", "Mizo"], ["mn", "Mongolian"], ["my", "Myanmar (Burmese)"],
+			["ne", "Nepali"], ["no", "Norwegian"], ["or", "Odia (Oriya)"], ["om", "Oromo"], ["ps", "Pashto"],
+			["fa", "Persian"], ["pl", "Polish"], ["pt", "Portuguese"], ["pa", "Punjabi"], ["qu", "Quechua"],
+			["ru", "Russian"], ["sm", "Samoan"], ["sa", "Sanskrit"], ["gd", "Scots Gaelic"],
+			["nso", "Sepedi"], ["sr", "Serbian"], ["st", "Sesotho"], ["sn", "Shona"], ["sd", "Sindhi"],
+			["si", "Sinhala"], ["sk", "Slovak"], ["sl", "Slovenian"], ["so", "Somali"], ["es", "Spanish"],
+			["su", "Sundanese"], ["sw", "Swahili"], ["sv", "Swedish"], ["tg", "Tajik"], ["ta", "Tamil"],
+			["tt", "Tatar"], ["te", "Telugu"], ["th", "Thai"], ["ti", "Tigrinya"], ["ts", "Tsonga"],
+			["tr", "Turkish"], ["tk", "Turkmen"], ["ak", "Twi"], ["uk", "Ukrainian"], ["ur", "Urdu"],
+			["ug", "Uyghur"], ["uz", "Uzbek"], ["vi", "Vietnamese"], ["cy", "Welsh"], ["xh", "Xhosa"],
+			["yi", "Yiddish"], ["yo", "Yoruba"], ["zu", "Zulu"]
+		];
+
+		var TARGET_PAGE = "book-page-eng.html";
+
+		var modal = document.getElementById("langModal");
+		var listEl = document.getElementById("langList");
+		var searchEl = document.getElementById("langSearch");
+
+		// Build the list
+		LANGUAGES.forEach(function (l) {
+			var li = document.createElement("li");
+			li.textContent = l[1];
+			li.setAttribute("data-code", l[0]);
+			li.addEventListener("click", function () { selectLanguage(l[0]); });
+			listEl.appendChild(li);
+		});
+
+		function setCookie(name, value) {
+			// Set cookie on all possible domain variations so GT widget picks it up
+			var host = location.hostname;
+			var expires = "; path=/";
+			document.cookie = name + "=" + value + expires;
+			document.cookie = name + "=" + value + expires + "; domain=" + host;
+			document.cookie = name + "=" + value + expires + "; domain=." + host;
+		}
+
+		function selectLanguage(code) {
+			if (code === "en") {
+				// Clear the googtrans cookie so page shows in English
+				var past = "; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+				var host = location.hostname;
+				document.cookie = "googtrans=" + past;
+				document.cookie = "googtrans=" + past + "; domain=" + host;
+				document.cookie = "googtrans=" + past + "; domain=." + host;
+			} else {
+				// Set cookie: /en/fr (source lang / target lang)
+				setCookie("googtrans", "/en/" + code);
+			}
+			window.location.href = TARGET_PAGE;
+		}
+
+		function openModal() {
+			modal.classList.add("open");
+			modal.setAttribute("aria-hidden", "false");
+			searchEl.value = "";
+			filterList("");
+			setTimeout(function () { searchEl.focus(); }, 50);
+		}
+
+		function closeModal() {
+			modal.classList.remove("open");
+			modal.setAttribute("aria-hidden", "true");
+		}
+
+		function filterList(q) {
+			q = q.trim().toLowerCase();
+			Array.prototype.forEach.call(listEl.children, function (li) {
+				li.classList.toggle("hidden", q && li.textContent.toLowerCase().indexOf(q) === -1);
+			});
+		}
+
+		document.getElementById("openLangModal").addEventListener("click", openModal);
+		document.getElementById("closeLangModal").addEventListener("click", closeModal);
+		modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+		document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+		searchEl.addEventListener("input", function () { filterList(this.value); });
+	</script>
+	<script src="js/translate-ro.js" defer></script>
+</body>
+
+</html>
