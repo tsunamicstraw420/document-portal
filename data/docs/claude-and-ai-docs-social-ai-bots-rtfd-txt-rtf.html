@@ -1,0 +1,218 @@
+<div class='richdoc'>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s2">6 Grok Bots Do the Work, You Just Say Yes: The $30 Social Media Team</span></p>
+<p class="p3"><span class="s2">Running social media well means doing five jobs at once. You have to keep up with what's happening in your niche, find something worth saying, write it so it sounds like you, make a visual for it, publish it at the right time, and then work out what performed so the next post does better. Hire people for that and you have a payroll. Do it yourself and it eats the hours you meant to spend on your actual work.</span></p>
+<p class="p3"><span class="s2">Grok Bot offers a third option. It comes with the $30 a month Premium tier of The X Subscription, and it lets you create named AI agents that each hold one job and keep working on a cloud computer after you close your laptop. In this guide, we'll use it to build a six-Bot social media team: one to find ideas, one to write in your voice, one to make the visuals, one to schedule the posts, one to report on what worked, and one manager to run the other five.</span></p>
+<p class="p3"><span class="s2">There is a catch, and most guides skip it. <b>Grok Bot's official X connector has no tool for publishing a post.</b> It can search posts, read your timeline and check your mentions, but when the research is done and the draft is written, the post has nowhere to go. A big part of building this system is closing that gap without giving up control of your account.</span></p>
+<p class="p3"><span class="s2">By the end of this guide, your role will come down to a single decision: yes or no. The Bots do the searching, drafting and scheduling, and nothing goes live until you approve it. Every prompt you need is included below. Copy them, replace the parts in brackets, and work through the eight steps in order, because each one depends on the one before it.</span></p>
+<p class="p4"><span class="s2">Before you start</span></p>
+<p class="p3"><span class="s2">You need four things to build this team: a plan that includes Grok Bot, a posting tool to handle publishing, your X account with enough past posts to learn from, and a design tool such as Canva if you want graphics.</span></p>
+<p class="p3"><span class="s2">Be clear about what the $30 pays for. It covers Grok Bot and a weekly usage allowance whose size xAI doesn't publish. The posting tool is a separate service with its own pricing, so check that before you commit. Six Bots can also drain that allowance quickly if they're set up carelessly, which is why the last step of this guide is about protecting it.</span></p>
+<p class="p3"><span class="s2">It also helps to know exactly what Grok Bot can and can't do on social media, because that shapes the whole setup. It can read public posts with nothing connected at all. With the X connector, it can search posts, read your timeline and check your mentions. User reports say it can also manage bookmarks and DMs and create X Article drafts, though those details come from testers and not from official documentation.</span></p>
+<p class="p3"><span class="s2">Publishing is where it stops. To put a post on X, LinkedIn, Instagram or Threads, it needs a posting tool you connect yourself. Graphics also work better with a dedicated design tool. And there's one thing you shouldn't set up at all: automatic replies to strangers, which can cost you your account. We'll cover the rules behind that in Step 7.</span></p>
+<p class="p3"><span class="s2">The simplest way to picture it is this: <b>the X connector is the eyes, the posting tool is the hands, and you are the brain.</b> Even xAI's own Social Media Manager use case works along these lines. It studies your posting history, writes drafts, and leaves them for you to publish.</span></p>
+<p class="p4"><span class="s2">The system at a glance</span></p>
+<p class="p3"><span class="s2">Before you build anything, look at how the pieces fit together. You speak to one Manager, who passes work to five specialists. Ideas move from Scout to Writer to Designer, then come back to you for approval. Only after your yes does a post reach the Scheduler and the posting tool, and the Analyst then feeds what it learns back into the next round.</span></p>
+<p class="p5"><span class="s1">Nothing goes live until you say yes</span></p>
+<p class="p6"><span class="s1"></span><br></p>
+<p class="p7"><span class="s1"></span><br></p>
+<p class="p8"><span class="s1"><a href="https://x.com/s4yonnara/article/2119777956423700863/media/2119101936922222592"></a></span><br></p>
+<p class="p8"><span class="s1"><a href="https://x.com/s4yonnara/article/2119777956423700863/media/2119101936922222592"></a></span><br></p>
+<p class="p3"><span class="s2">Giving each Bot a single job keeps the work easy to check and makes problems easy to trace. If the drafts are weak, you know to fix the Writer. If the ideas are stale, you know to fix Scout. And because only one Bot is meant to touch the posting tool, every post has one clear path out of the system, with you standing in the middle of it.</span></p>
+<p class="p4"><span class="s2">Step 1: Connect your tools</span></p>
+<p class="p3"><span class="s2">Start with X, since every other part of the system depends on what the Bots can read there. Add the X connector inside Grok Bot and sign in. An X representative said in October that the connector no longer needs a developer account or API credits, but Bot tasks still count against your weekly allowance.</span></p>
+<p class="p3"><span class="s2">Next, choose a posting tool. You only need one to begin with, and the right choice depends on where you publish. Postiz installs as a plugin and covers more than 30 platforms, including threads on X. ContentStudio connects through an MCP server with an API key and is built around approval workflows across networks. OpenTweet is a custom MCP connector focused only on X. Contentdrips is a remote MCP server that suits carousels on LinkedIn and Instagram.</span></p>
+<p class="p3"><span class="s2">This guide uses Postiz in its examples, but you can swap in any of the others, because the system stays the same. To install it, type this into a Bot chat:</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">/add-plugin postiz</span></p>
+<p class="p3"><span class="s2">When the Bot asks for your API key, store it as a secret. Never paste a key into a normal chat, where it would stay in the conversation. Once that's done, check the connection with a prompt that can't publish anything by accident:</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Find my X channel in Postiz. Don't post anything.</span></p>
+<p class="p3"><span class="s2">The last part of this step is the most important one: your safety rules. Open Settings, go to General, then Auto-review, and find Custom Rules. Add each of these lines as an "Ask first" rule:</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Ask first before scheduling or publishing any social media post.</span></p>
+<p class="p10"><span class="s1">Ask first before sending any DM.</span></p>
+<p class="p10"><span class="s1">Ask first before changing or deleting a scheduled post.</span></p>
+<p class="p3"><span class="s2">An "Ask first" rule stops any matching action and waits for your answer. It's the real gate in this system, and you'll see why it matters in the next step.</span></p>
+<p class="p3"><span class="s2"><b>You're ready to move on when</b> the Bot can find your X channel in Postiz and your three rules appear under Custom Rules.</span></p>
+<p class="p4"><span class="s2">Step 2: Build the team</span></p>
+<p class="p3"><span class="s2">Now create the six Bots. Click the + above your Bots, choose "Create a new bot", give it a name, and paste in its job description from below. Replace everything in [brackets] with your own details. Each prompt is deliberately narrow, because a Bot with one clear job is easier to trust and easier to correct.</span></p>
+<p class="p3"><span class="s2"><b>The Manager</b><b></b></span></p>
+<p class="p3"><span class="s2">The Manager is the only Bot you'll talk to day to day. That keeps your workflow simple, and it also protects your usage, because every Bot you pull into a group chat may spend time on a message that was never meant for it. Instead, you give the Manager a goal, and it decides who does the work and brings you one clean result.</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">You are the manager of my social media team.</span></p>
+<p class="p10"><span class="s1">I talk only to you. You give work to the right Bot and bring me one clean result.</span></p>
+<p class="p11"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">The team: Scout, Writer, Designer, Scheduler, Analyst.</span></p>
+<p class="p11"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Rules:</span></p>
+<p class="p10"><span class="s1">1. Nothing gets scheduled or published until I approve it in chat.</span></p>
+<p class="p10"><span class="s1">2. Only Scheduler may touch the posting tool.</span></p>
+<p class="p10"><span class="s1">3. Use one Bot at a time unless a task truly needs two.</span></p>
+<p class="p10"><span class="s1">4. Keep updates to me under 5 lines.</span></p>
+<p class="p7"><span class="s1"></span><br></p>
+<p class="p3"><span class="s2"><b>Scout</b><b></b></span></p>
+<p class="p3"><span class="s2">Scout finds what's worth posting about. This is where Grok Bot is at its strongest, since it can read X for as long as you need without getting bored. The prompt asks for recent topics, repeated questions and claims worth challenging, and it requires a source link for each idea. A trend still needs your judgment, though. Scout narrows the field, and you decide what's worth your account's attention.</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">You find post ideas for an account about [your niche].</span></p>
+<p class="p10"><span class="s1">My audience: [who they are].</span></p>
+<p class="p11"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Each morning, search X and my mentions from the last 24 hours. Find:</span></p>
+<p class="p10"><span class="s1">1. Topics picking up speed in my niche</span></p>
+<p class="p10"><span class="s1">2. Questions people keep asking</span></p>
+<p class="p10"><span class="s1">3. Claims I could disagree with, using evidence</span></p>
+<p class="p11"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Give me your 5 best ideas. For each one:</span></p>
+<p class="p10"><span class="s1">the idea in one line, why it matters now, and links to the source posts.</span></p>
+<p class="p11"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Skip anything older than 48 hours. Skip engagement bait.</span></p>
+<p class="p10"><span class="s1">Never invent a quote or a number. If you can't link to it, drop it.</span></p>
+<p class="p3"><span class="s2"><b>Writer</b><b></b></span></p>
+<p class="p3"><span class="s2">The Writer turns the idea you pick into finished drafts. It writes and does nothing else. Asking for three versions with different hooks gives you real options to choose from, and requiring a source for every fact makes the drafts much faster to check.</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">You write posts in my voice. Read /workspace/brand/voice.md before every draft.</span></p>
+<p class="p11"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">For each idea, write 3 versions with 3 different hooks.</span></p>
+<p class="p10"><span class="s1">Every fact needs a source link in a note under the draft.</span></p>
+<p class="p10"><span class="s1">If a fact has no source, flag it. Don't guess.</span></p>
+<p class="p11"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">You never schedule or publish anything.</span></p>
+<p class="p10"><span class="s1">Save drafts to /workspace/drafts/ and tell the Manager when they're ready.</span></p>
+<p class="p3"><span class="s2"><b>Designer</b><b></b></span></p>
+<p class="p3"><span class="s2">The Designer makes visuals in your brand style. Connect Canva or Contentdrips before you use it, then give it clear limits on what it can use, so your feed stays consistent from one post to the next.</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">You make graphics for approved drafts.</span></p>
+<p class="p10"><span class="s1">Read /workspace/brand/visuals.md first and use only those colors and fonts.</span></p>
+<p class="p11"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Make one image per post. Keep text on the image under 10 words.</span></p>
+<p class="p10"><span class="s1">Don't use logos, people or screenshots unless I provide them.</span></p>
+<p class="p10"><span class="s1">Send the link to the Manager for review.</span></p>
+<p class="p3"><span class="s2">Scheduler</span></p>
+<p class="p3"><span class="s2">The Scheduler is the one Bot meant to use the posting tool. It doesn't write or edit anything. It takes a post you've approved, shows you the final details, and queues it once you confirm.</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">You schedule approved posts through Postiz. Nothing else.</span></p>
+<p class="p11"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">You never write or edit copy.</span></p>
+<p class="p10"><span class="s1">You only act on a post the Manager marks as approved by me.</span></p>
+<p class="p10"><span class="s1">Before each post, show me the platform, time, final text and image, then wait for my yes.</span></p>
+<p class="p10"><span class="s1">After it goes live, save the link to /workspace/published.md.</span></p>
+<p class="p3"><span class="s2">There's an important limit to this design: <b>"only the Scheduler can post" is a rule, not a lock.</b> All of your Bots share one cloud computer, and Postiz says its plugin works in every Bot on your workspace, so another Bot could technically try to use it. That's why you added the "Ask first" rules in Step 1. Job descriptions keep the team organized, while those rules sit on your account and cover all of your Bots.</span></p>
+<p class="p3"><span class="s2"><b>Analyst</b><b></b></span></p>
+<p class="p3"><span class="s2">The Analyst closes the loop. Without it, you'd keep publishing without learning much from the results. Once a week, it compares what performed well against what didn't and suggests changes, which is how the whole team improves over time. The prompt also tells it to admit when a sample is too small to prove anything, because a week of posts often is.</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Every Monday, pull last week's post stats from Postiz.</span></p>
+<p class="p11"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Tell me:</span></p>
+<p class="p10"><span class="s1">1. Top 3 posts and what they have in common</span></p>
+<p class="p10"><span class="s1">2. Bottom 3 posts and what they have in common</span></p>
+<p class="p10"><span class="s1">3. One thing to do more of and one to stop</span></p>
+<p class="p11"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Compare hooks, topics, formats and posting times.</span></p>
+<p class="p10"><span class="s1">Use only the numbers you pulled. Say so if a sample is too small to mean anything.</span></p>
+<p class="p10"><span class="s1">Suggest edits to voice.md, but don't make them without my approval.</span></p>
+<p class="p3"><span class="s2"><b>You're ready to move on when</b> all six Bots exist and asking the Manager "Who does what on this team?" gets you the right answer.</span></p>
+<p class="p4"><span class="s2">Step 3: Teach it your voice</span></p>
+<p class="p3"><span class="s2">This step decides whether your feed sounds like you or like everyone else's AI. Most people try to solve this by describing their style with words like "direct" or "witty", but descriptions are vague and a Bot will interpret them generically. It works far better to show it your real posts and let it pull out the patterns.</span></p>
+<p class="p3"><span class="s2">Paste this to the Manager:</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Read my last 100 original posts on X. Ignore replies and reposts.</span></p>
+<p class="p10"><span class="s1">Find my 20 best by engagement and my 10 worst.</span></p>
+<p class="p11"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Create /workspace/brand/voice.md with:</span></p>
+<p class="p10"><span class="s1">1. My 10 most common hook patterns, each with a real example of mine</span></p>
+<p class="p10"><span class="s1">2. How long my sentences and posts usually are</span></p>
+<p class="p10"><span class="s1">3. Words and phrases I use a lot</span></p>
+<p class="p10"><span class="s1">4. Topics that work and topics that flop</span></p>
+<p class="p10"><span class="s1">5. What my best posts do that my worst ones don't</span></p>
+<p class="p11"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Quote only real posts. Show me the file before you save it.</span></p>
+<p class="p3"><span class="s2">Analyzing your posts tells the Bot what you do, but it won't tell it what you hate. Add that part by hand, as a banned list in the same file. Here's a starting point:</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">NEVER USE:</span></p>
+<p class="p10"><span class="s1">- "Here's the thing", "Let's dive in", "game-changer", "unlock"</span></p>
+<p class="p10"><span class="s1">- "It's not X, it's Y"</span></p>
+<p class="p10"><span class="s1">- Emoji, arrows or long dashes</span></p>
+<p class="p10"><span class="s1">- Hashtags</span></p>
+<p class="p10"><span class="s1">- Threads that start with "A thread"</span></p>
+<p class="p10"><span class="s1">- Claims with no source</span></p>
+<p class="p3"><span class="s2">Edit this list until it fits your own style. Then test the file before you trust it: ask for five drafts on topics you've already posted about, and compare them side by side with what you actually wrote. The differences will show you what's still missing.</span></p>
+<p class="p3"><span class="s2">The voice file should keep improving after that. Each time you fix a draft, tell the Writer what you changed and why:</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">I changed your hook because it was too vague. Add a rule to voice.md so this doesn't happen again.</span></p>
+<p class="p3"><span class="s2">Over time, those small corrections add up, and you stop fixing the same mistake every week.</span></p>
+<p class="p3"><span class="s2">The Designer needs a similar reference for your visual style. Fill in your brand details and send this:</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Create /workspace/brand/visuals.md with my brand style:</span></p>
+<p class="p10"><span class="s1">Colors: [your colors]</span></p>
+<p class="p10"><span class="s1">Fonts: [your fonts]</span></p>
+<p class="p10"><span class="s1">Image style: [clean, bold, minimal, etc.]</span></p>
+<p class="p10"><span class="s1">Examples I like: [links]</span></p>
+<p class="p3"><span class="s2"><b>You're ready to move on when</b> a test draft is hard to tell apart from one of your real posts.</span></p>
+<p class="p4"><span class="s2">Step 4: Run one full test</span></p>
+<p class="p3"><span class="s2">Don't automate anything yet. Automating a broken process only produces mistakes faster, and each failed run uses part of your allowance. Instead, run the whole team once by hand, so you can see each handoff and spot where it goes wrong.</span></p>
+<p class="p3"><span class="s2">Paste this to the Manager:</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Run one full cycle for one post.</span></p>
+<p class="p10"><span class="s1">1. Ask Scout for 5 ideas, then stop and wait for my pick.</span></p>
+<p class="p10"><span class="s1">2. Ask Writer for 3 drafts of the idea I pick, then stop and wait.</span></p>
+<p class="p10"><span class="s1">3. Ask Designer for one image for the draft I pick.</span></p>
+<p class="p10"><span class="s1">4. Show me the final post and image.</span></p>
+<p class="p10"><span class="s1">5. After my yes, ask Scheduler to schedule it for tomorrow at [time].</span></p>
+<p class="p10"><span class="s1">Report what each Bot did in one line.</span></p>
+<p class="p3"><span class="s2">Expect something to need fixing on the first run. When it does, correct the job description of the Bot responsible rather than patching the problem in chat, so the fix carries over to the next run. Then go through the cycle again.</span></p>
+<p class="p3"><span class="s2"><b>You're ready to move on when</b> one post has gone live and its link is saved in published.md.</span></p>
+<p class="p4"><span class="s2">Step 5: Put it on autopilot</span></p>
+<p class="p3"><span class="s2">xAI's own advice follows a sensible order: get one task working by hand, save it as a skill, and only then automate it. So keep running the Step 4 flow manually for about three days. Once it runs without surprises, you can hand the repetitive parts to routines.</span></p>
+<p class="p3"><span class="s2">A normal weekday then looks like this. At 8:00, Scout sends you a brief with five ideas, and you pick one or two. The Writer and Designer turn your pick into three drafts and an image, and you choose one and edit it. After you approve it, the Scheduler queues the post and asks for your final yes. At 18:00, Scout lists the mentions worth answering, and you write those replies yourself. Then every Monday at 9:00, the Analyst sends its weekly report, and you decide what to change in your voice file.</span></p>
+<p class="p3"><span class="s2">Here is the morning routine, ready to paste:</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Every weekday at 8:00, ask Scout for today's brief.</span></p>
+<p class="p10"><span class="s1">Send me the 5 ideas as a numbered list.</span></p>
+<p class="p10"><span class="s1">Then stop and wait.</span></p>
+<p class="p10"><span class="s1">When I reply with a number, send it to Writer, then Designer.</span></p>
+<p class="p10"><span class="s1">Bring me the drafts for approval.</span></p>
+<p class="p3"><span class="s2">The evening routine only gathers information. It never replies on your behalf:</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Every weekday at 18:00, check my mentions from today.</span></p>
+<p class="p10"><span class="s1">List up to 10 worth a reply, with links and one suggested angle each.</span></p>
+<p class="p10"><span class="s1">Don't reply to anyone. I'll do that myself.</span></p>
+<p class="p3"><span class="s2">The Monday report is already in the Analyst's job description, so you only need to ask it to save that as a routine.</span></p>
+<p class="p3"><span class="s2">Keep two things in mind once this is running. First, approvals raised by routines expire. A card that comes from background work closes after about 30 minutes if you don't answer, and the Bot won't take the action. It's best to do your approvals in a block of time you actually check, rather than expecting to catch each card as it appears.</span></p>
+<p class="p3"><span class="s2">Second, a queued post doesn't need a running Bot. Once a post is scheduled, the posting tool publishes it at the set time, so the Bot doesn't have to stay active and use your allowance while it waits.</span></p>
+<p class="p3"><span class="s2"><b>You're ready to move on when</b> the 8:00 brief arrives without you asking for it.</span></p>
+<p class="p4"><span class="s2">Step 6: Turn one post into four</span></p>
+<p class="p3"><span class="s2">Pasting the same text on every platform is the fastest way to look automated, because each audience expects something different. A post written for X often feels thin on LinkedIn and out of place in an Instagram caption. Rather than copying, have the Writer rebuild each approved post for the platform it's going to:</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Take my approved X post and adapt it. Keep the core idea and every fact.</span></p>
+<p class="p11"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">LinkedIn: open with a personal or business angle, and explain any jargon.</span></p>
+<p class="p10"><span class="s1">Threads: shorter and more casual, like talking to a friend.</span></p>
+<p class="p10"><span class="s1">Instagram: a 5-slide carousel outline and a short caption.</span></p>
+<p class="p11"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">Don't add new claims. Follow voice.md.</span></p>
+<p class="p10"><span class="s1">Show me all versions together, then send what I approve to Scheduler.</span></p>
+<p class="p3"><span class="s2">Don't add every platform on day one. Start with one more, let it run until you've stopped needing to fix its posts, and only then add the next. Each new channel also adds work for the team, so it's worth growing at a pace your weekly allowance can support.</span></p>
+<p class="p4"><span class="s2">Step 7: Keep your account safe</span></p>
+<p class="p3"><span class="s2">Automation becomes dangerous when it stops looking like publishing and starts looking like spam, so it's worth knowing where X draws the line. X doesn't ban posts written with AI. Its rules focus on automated behavior, and you remain responsible for whatever any app does on your account.</span></p>
+<p class="p3"><span class="s2">The activities in this guide stay on the right side of that line. Scheduling your own original posts is allowed, and so is using AI to help write your drafts. Having a Bot find conversations and suggest replies is also the safe way to work, provided you're the one who sends them.</span></p>
+<p class="p3"><span class="s2">Replies are where the risk begins. X doesn't permit automated replies triggered by keyword searches, running an AI reply bot requires prior written approval from X, and spammy or duplicate mentions and replies can get your posts filtered or your account suspended. This isn't only theoretical, either. In May, reports said X had suspended accounts for automating replies with AI agents.</span></p>
+<p class="p3"><span class="s2">So give your team one firm rule: <b>the Bot can find the conversation, but you join it.</b> That costs you very little, since genuine replies are the part of your presence that's most worth doing yourself.</span></p>
+<p class="p4"><span class="s2">Step 8: Protect your weekly limit</span></p>
+<p class="p3"><span class="s2">This step decides whether the $30 plan is enough. Grok Bot users are running into their limits right now, and Musk himself just said the cost of serving it was "unsustainably high" relative to revenue. A six-Bot team can drain your weekly pool quickly if you set it up carelessly, so it's worth building four habits from the start.</span></p>
+<p class="p3"><span class="s2">The first is to start a new chat for each task. Every message makes a Bot re-read that chat's history, so a long conversation gets more expensive with every turn. The second is to keep routines rare. A routine that runs every few minutes fires about 100 times a day, while the daily schedule in this guide is plenty for social media.</span></p>
+<p class="p3"><span class="s2">The third is to talk only to the Manager and avoid putting all six Bots in a group chat, where they can spend usage on messages that have nothing to do with them. The fourth is to keep long-term rules in job descriptions, files and skills, so you don't have to repeat them in chat every day.</span></p>
+<p class="p3"><span class="s2">Finally, set a spending cap. When your weekly pool runs out, a Bot can keep going on paid usage if that option is turned on, and Cursor's documentation warns that a cap won't stop a task that's already running, so a job can go slightly over. Check those settings before you turn on your routines, not after.</span></p>
+<p class="p4"><span class="s2">If something breaks</span></p>
+<p class="p3"><span class="s2">Even a well-built team will hit problems, and most of them have simple causes.</span></p>
+<p class="p3"><span class="s2">If a Bot says it can't post, your posting tool usually isn't connected, so go back to Step 1 and run the test prompt. If the drafts sound generic, your voice file is probably too thin. Give it your ten favorite posts and add a new rule each time you correct a draft. If the Writer invents facts, tighten its job description so that it drops any claim it can't link to a source.</span></p>
+<p class="p3"><span class="s2">If an approval card has expired, nothing went out, and you can simply ask the Bot to try again. And if your usage is draining faster than expected, ask the Bot to audit itself:</span></p>
+<p class="p9"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1">List all your scheduled tasks, how often each runs, and total weekly runs. Tell me which uses the most usage, and suggest how to slow it down.</span></p>
+<p class="p4"><span class="s2">Where to go from here</span></p>
+<p class="p3"><span class="s2">The whole system comes down to a few decisions. Connect X so your Bots can read, and add a posting tool so they can publish. Build five specialists and one manager. Train the voice on your real posts, run the process by hand until it holds up, and only then automate it.</span></p>
+<p class="p3"><span class="s2">The temptation will be to remove yourself from the loop once things are running smoothly. Resist that. Keeping the final yes and writing your own replies isn't a limitation of this setup. It's what separates an account that merely posts often from one that still sounds like a person worth following.</span></p>
+<p class="p3"><span class="s2">Start small this week. Connect your tools, create the Manager and Scout, and see what kind of ideas you get back. You can add the rest of the team once that first part earns your trust.</span></p>
+<p class="p3"><span class="s2">If this guide helped, repost it so someone else can stop waiting for Grok to hit publish. And follow <a href="https://x.com/@s4yonnara"><span class="s3">@s4yonnara</span></a> for more guides like this on AI agents.</span></p>
+</div>

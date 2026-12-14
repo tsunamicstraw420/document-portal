@@ -183,7 +183,8 @@
 						<h3>ŞI</h3>
 						<p>tatălui meu <b class="new_fonthome">Vasile</b> care <i>m-a făcut</i> cine sunt azi </p>
 						<div class="book-ink">
-							<a href="book-page-eng.html" class="readmore-btn" data-lang="ro">
+							<!-- The saved Romanian book (2026-12-10); data-lang="en" clears any old Google Translate cookie -->
+							<a href="book-page-ro.html" class="readmore-btn" data-lang="en">
 								<span>Română</span>
 								<span>(English traducere)</span>
 							</a>
@@ -270,8 +271,9 @@
 		}
 
 		function selectLanguage(code) {
-			if (code === "en") {
+			if (code === "en" || code === "ro") {
 				// Clear the googtrans cookie so page shows in English
+				// (Romanian opens the saved Romanian book, no Google Translate)
 				var past = "; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
 				var host = location.hostname;
 				document.cookie = "googtrans=" + past;
@@ -281,7 +283,7 @@
 				// Set cookie: /en/fr (source lang / target lang)
 				setCookie("googtrans", "/en/" + code);
 			}
-			window.location.href = TARGET_PAGE;
+			window.location.href = code === "ro" ? "book-page-ro.html" : TARGET_PAGE;
 		}
 
 		function openModal() {

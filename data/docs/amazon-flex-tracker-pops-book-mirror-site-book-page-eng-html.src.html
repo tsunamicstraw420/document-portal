@@ -12,6 +12,24 @@
     <link href="css/style.css" rel="stylesheet" media="all">
     <link href="css/poppins.css" rel="stylesheet">
     <style>#mybook:not(.booklet){visibility:hidden}</style>
+    <!-- Phones: read the book as one scrolling column instead of the page-flip spread (Eddie, 2026-12-10) -->
+    <script>
+        (function () {
+            var shortSide = Math.min(screen.width, screen.height);
+            if (shortSide < 700 || window.innerWidth < 700) {
+                document.documentElement.className += ' phone-scroll';
+                var m = document.createElement('meta');
+                m.name = 'viewport';
+                m.content = 'width=device-width, initial-scale=1, viewport-fit=cover';
+                document.head.appendChild(m);
+            }
+        })();
+    </script>
+    <link href="css/phone-scroll.css?v=20261210" rel="stylesheet" media="all">
+    <link href="css/book-links.css?v=20261210" rel="stylesheet" media="all">
+    <link href="css/desktop-fit.css?v=20261210s" rel="stylesheet" media="all">
+    <link href="css/link-preview.css?v=20261210m" rel="stylesheet" media="all">
+    <script src="js/book-lang.js?v=20261210r"></script>
 </head>
 
 <body>
@@ -1514,7 +1532,7 @@ For two reasons: <br/>a) Independenţa, recognized as “ the country's chief me
             <p>Dude, I wrote this book with a mouse for my grandchildren, I don't doubt that the team "Eugen's grandchildren", under E.J.’s leadership, in which Lil Raz, Ethan, Ducu-Nathan and even Indica, the princes who already, at two </p>
             <p>years old, she showed her business girl spirit they will guard this book with a mouse just as Iancu Văcărescu's followers guarded the Romanian theater as</p>
             <p> he told them to guard it </p>
-            <p>“I gave you theater, you watch it / Like a muses’s sanctuary / With this you will soon be made known ...", is the beginning of the prologue of the will on the scene from „ <a href="https://enciclopediaromaniei.ro/wiki/Ci%C5%9Fmeaua_Ro%C5%9Fie"
+            <p>“I gave you theater, guard it / Like a sanctuary of the Muses / With it you will soon be famous ...", is the beginning of the prologue of the will on the scene from „ <a href="https://enciclopediaromaniei.ro/wiki/Ci%C5%9Fmeaua_Ro%C5%9Fie"
                 target="_blank">Cişmeaua roşie”</a>
                 <!-- <a class="modal-video" data-toggle="modal" data-target="#cismea">Cişmeaua roşie”</a>  -->on the occasion of the first show with a play in Romanian, in Bucharest in 1819. </p>
             <p>The rest of the prologue is here:</p>
@@ -1522,14 +1540,14 @@ For two reasons: <br/>a) Independenţa, recognized as “ the country's chief me
                 <table class="lyrics">
                     <th>
                         <tr>
-                            <td>“I gave you theater, you watch it</td>
-                            <td>With him you will correct bad habits</td>
+                            <td>“I gave you theater, guard it</td>
+                            <td>In it, correct bad habits,</td>
                         </tr>
                     </th>
                     <tbody>
                         <tr>
-                            <td>Like a muses’s sanctuary;</td>
-                            <td>Sharpen others mind, </td>
+                            <td>Like a sanctuary of the Muses;</td>
+                            <td>Sharpen the mind, </td>
                         </tr>
                     </tbody>
                 </table>
@@ -1540,11 +1558,11 @@ For two reasons: <br/>a) Independenţa, recognized as “ the country's chief me
                 <table class="lyrics">
                     <tbody>
                         <tr>
-                            <td>With this you will soon be made known</td>
-                            <td>Finery to our language give</td>
+                            <td>With it you will soon be famous</td>
+                            <td>Give finery to our language</td>
                         </tr>
                         <tr>
-                            <td>Through the news far away</td>
+                            <td>Through news carried far.</td>
                             <td>With Romanian words!”</td>
                         </tr>
                     </tbody>
@@ -1678,8 +1696,8 @@ For two reasons: <br/>a) Independenţa, recognized as “ the country's chief me
             <p>My only small-great problem is that I forget this every morning, after I say my prayer and the 3 spheres become ... one, the sphere of knowledge I spend one more day until late at night, which is <span class="caps"> NOT</span> (sphere1), as
                 it should be! My only ... enemy, all my life, I have been! I didn't pay for anyone's mistakes but for <span class="caps">MY</span> mistakes! I hope this release will help make your mission easier! </p>
             <p>E..J. (Edmond-Joseph), Lil Raz (Răzvan-Alexander; Alexandru as Angela’s father ), Ethan (Ethan-Vasile; Vasile as my father), Ducu (Nathan-Radu; Radu from his grandfather) şi chiar Indica (Indica-Haritina; Haritina from Angela’s mother), “I
-                gave you this book, you watch it / Like a </p>
-            <p>muses’s sanctuary / With this you will soon be made known ...", will you know how !? If any of you know how, then I'm sure he/she'll write a book dedicated to … his / her grandfather Eugen!</p>
+                gave you this book, guard it / Like a </p>
+            <p>sanctuary of the Muses / With it you will soon be famous ...", will you know how !? If any of you know how, then I'm sure he/she'll write a book dedicated to … his / her grandfather Eugen!</p>
             <p>Before the end of the <span class="caps10">ADVERTISING</span> I must add something that is essential about the author of anything, an article, a speech, a book, anything: </p>
             <p>* political affiliation: <a href="https://www.bibleinfo.com/en/topics/ten-commandments-list" target="_blank"> 10 Commandments.</a> The Ten Commandments were written by God upon two tablets of stone!
                 <br> * religious affiliation: to God, born <a href="https://lh3.googleusercontent.com/p/AF1QipMQ6AUowzfihVfooXvCrd_f5DXJs-ssl3dUVr5u=s680-w680-h510" target="_blank">greek catholic</a> I attended services of the Catholic priest Onofrei until
@@ -3444,16 +3462,16 @@ to know the most hidden thoughts (of someone). ♦" data-original-title="">bowel
         </div>
         <div>
             <p>A Russian and an American did what Vasile tried in vain to teach the Romanians! These two, yes patriots, like the crow from Păunescu's poem:</p>
-            <p class="dark-blue">Look a crow</p>
-            <p class="dark-blue">And how it flies!</p>
-            <p class="dark-blue">What keeps her in the air?</p>
-            <p class="dark-blue">Only... the love for her country!</p>
+            <p class="dark-blue">Look at this crow:</p>
+            <p class="dark-blue">Though dead, it flies!</p>
+            <p class="dark-blue">What holds it up there</p>
+            <p class="dark-blue">Is only the love of country!</p>
             <p>They then learned that power grows in two, amazed at the way the police men solve crimes in two that a human mind cannot do alone! </p>
             <p>Sergey and Larry saw that always the policemen are in pairs, and that's how they came up with the idea of joining together to invent Google! And they did it!</p>
             <p>What they didn't know (and it didn't matter) was that there were always two of the police because one of them could read and the other could write... not like them, the geniuses! </p>
             <p>It probably happened to me with the study of Electronics that I did not understand what Sergey and Larry did, what also happened to <a href="https://ro.wikipedia.org/wiki/Mircea_Cri%C8%99an#/media/Fi%C8%99ier:Mircea_Krishan.jpg" target="_blank"><strong><em>Mircea Krishan</em></strong></a>,
                 who in "Advice for those studying" he said: </p>
-            <p class="dark-blue">"Don't try to study while eatinging, because you'll end up like me: what I ate stuck with me more than what I read"!</p>
+            <p class="dark-blue">"Don't try to study while eating, because you'll end up like me: what I ate stuck with me more than what I read"!</p>
             <p>Before saying that, Mircea had... half a ton on each leg!</p>
             <p>I didn't pay attention to Krishan and read for the electronics classes for next morning, I read a lot at the dinner time and it stuck to me just as it stuck to him, more what I ... ate than what I studied! </p>
             <p><span class="grey_color">What is the power of</span> Google?</p>
@@ -3472,19 +3490,19 @@ to know the most hidden thoughts (of someone). ♦" data-original-title="">bowel
                 class="dark-blue">Leana of the </p>
         </div>
         <div>
-            <p>disoriented one from the head of the <strong>village</strong></span>” <span class="grey_color">(Leana, Ceauşescu's <a href="https://en.wikipedia.org/wiki/Elena_Ceau%C8%99escu#/media/File:Elena_Ceausescu_portrait.jpg" target="_blank"><strong>wife</strong></a>, in his joke</span>
+            <p>Scatterbrain from the head of the <strong>village</strong></span>” <span class="grey_color">(Leana, Ceauşescu's <a href="https://en.wikipedia.org/wiki/Elena_Ceau%C8%99escu#/media/File:Elena_Ceausescu_portrait.jpg" target="_blank"><strong>wife</strong></a>, in his joke</span>
                 <span
-                class="dark-blue">lived on the outskirts – the head - of the village</span><span class="grey_color">), he dropped it, <em>innocently</em></span>, "<span class="dark-blue">Leana of the disoriented one from the head of the <strong>state</strong></span>" (
+                class="dark-blue">lived on the outskirts – the head - of the village</span><span class="grey_color">), he dropped it, <em>innocently</em></span>, "<span class="dark-blue">Leana of the Scatterbrain from the head of the <strong>state</strong></span>" (
                     <span
                     class="dark-blue">imagine, the Romanian word for</span>
             </p>
             <p><span class="dark-blue"><strong><em>state</em></strong> is ... <em><strong><span class="grey_color">v</span>i<span class="redd">S</span>llage</span>
                 </strong>
-                </em>); Romania applauded him not only in shows but also on ... the street! This enraged <a href="https://en.wikipedia.org/wiki/Nicolae_Ceau%C8%99escu#/media/File:Ceausescu_&_Gorbachev_1985.jpg" target="_blank"><strong><em>Nicolae Ceaușescu</em></strong></a>                who put his security guards on the trail of <span class="grey_color">the one who associated</span> him that way, <span class="dark-blue">disoriented one from the head of the <strong>state!</strong></span> It has to do with the fact that
+                </em>); Romania applauded him not only in shows but also on ... the street! This enraged <a href="https://en.wikipedia.org/wiki/Nicolae_Ceau%C8%99escu#/media/File:Ceausescu_&_Gorbachev_1985.jpg" target="_blank"><strong><em>Nicolae Ceaușescu</em></strong></a>                who put his security guards on the trail of <span class="grey_color">the one who associated</span> him that way, <span class="dark-blue">Scatterbrain from the head of the <strong>state!</strong></span> It has to do with the fact that
                 <span class="dark-blue">English W<span class="caps9">IKIPEDI</span>A does not mention about Amza Pellea death:</span><strong>Cause of death</strong>: natural causes (cancer); you can find out only translating the <a href="https://ro.wikipedia.org/wiki/Amza_Pellea"
                 target="_blank"><strong>Romanian W<span class="caps9">IKIPEDI</span>A</strong></a>! </p>
             <p>Too much … confusion about the death of <a href="https://ro.wikipedia.org/wiki/Amza_Pellea#" target="_blank"><strong><em>Amza Pellea</em></strong></a>, one of the greatest Romanian actors, died suddenly, at the age of 52, of natural causes
-                (cancer) after calling <span><em><strong>disoriented</strong></em> the head of the Romanian <strong>state</strong></span>! Amza, <span class="grey_color">Leana of the disoriented one, the head of the</span><strong>state</strong><em>bites</em>                badly even when she wasn’t using her favorite <a href="https://gdb.rferl.org/1e26fc78-e8c5-485c-b23e-0a0b32012635_w1023_r0_s.jpg" target="_blank"><strong><em>toy</em></strong></a>!</p>
+                (cancer) after calling <span><em><strong>Scatterbrain</strong></em> the head of the Romanian <strong>state</strong></span>! Amza, <span class="grey_color">Leana of the Scatterbrain, the head of the</span><strong>state</strong><em>bites</em>                badly even when she wasn’t using her favorite <a href="https://gdb.rferl.org/1e26fc78-e8c5-485c-b23e-0a0b32012635_w1023_r0_s.jpg" target="_blank"><strong><em>toy</em></strong></a>!</p>
             <h4 class="text-center orig_hreading"><strong>Those to whom I ask HELP and what HELP I ask them for</strong></h4>
             <p>Here they are:</p>
             <p>* <a href="https://en.wikipedia.org/wiki/Google#/media/File:Schmidt-Brin-Page-20080520.jpg" target="_blank"><em><strong>Google CO-founders</strong></em></a>, the geniuses of the Google company, a consequence of the Google algorithm and their
@@ -8784,7 +8802,7 @@ to know the most hidden thoughts (of someone). ♦" data-original-title="">bowel
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     <h4 class="modal-title" id="myModalLabel">Vincent van Gogh –Sunflowers- Amsterdam museum</h4></div>
                 <div class="modal-body"><img loading="lazy" class="img-responsive" src="images/sun_flower.jpg" alt="image" />
-                    <div class="book-ink"><a href="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Vincent_Van_Gogh_-_Three_Sunflowers_F453.jpg/828px-Vincent_Van_Gogh_-_Three_Sunflowers_F453.jpg" target="_blank" class="readmore-btn">View More</a></div>
+                    <div class="book-ink"><a href="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Vincent_Van_Gogh_-_Three_Sunflowers_F453.jpg/960px-Vincent_Van_Gogh_-_Three_Sunflowers_F453.jpg" target="_blank" class="readmore-btn">View More</a></div>
                 </div>
             </div>
         </div>
@@ -10450,7 +10468,11 @@ to know the most hidden thoughts (of someone). ♦" data-original-title="">bowel
     <script src="js/jquery-ui.min.js"></script>
     <script src="js/jquery.easing.min.js"></script>
     <script src="js/jquery.jbooklet.js"></script>
-    <script src="js/custom.js"></script>
+    <script src="js/custom.js?v=20261210r"></script>
+    <script src="js/phone-scroll.js?v=20261210s"></script>
+    <script src="js/desktop-fit.js?v=20261210r"></script>
+    <script src="js/link-cards.js?v=20261210m"></script>
+    <script src="js/link-preview.js?v=20261210r"></script>
     <script type="text/javascript">
         $('[data-dismiss="modal"]').click(function() {
             $(this).parent().next('.modal-body').find('iframe').each(function() {

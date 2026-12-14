@@ -36,4 +36,7 @@
 <ul>
 <li>Cloudflare Pages shortens <code>book-page-eng.html</code> to <code>book-page-eng</code>. Old links still work; they are forwarded automatically.</li>
 <li><code>site/_headers</code> tells browsers to keep pictures, fonts and PDFs cached, so repeat visits load faster. It does not change how the book looks.</li>
+<li>Browsers keep <code>js/</code> and <code>css/</code> files for a day. When you change one that <code>book-page-eng.html</code> loads, bump its <code>?v=</code> date in that page (e.g. <code>js/custom.js?v=20261210</code>), or returning visitors keep the old copy for up to a day.</li>
+<li>Phones (screen short side under 700 px) read the book as one scrolling column with a bottom bar (<code>css/phone-scroll.css</code>, <code>js/phone-scroll.js</code>, added 2026-12-10). Computers still get the page-flip book. Links in the book are ink blue + underlined (<code>css/book-links.css</code>).</li>
+<li>Computers: Back to Home, the page picker and Previous/Next sit in one slim bar above the book (<code>css/desktop-fit.css</code>, <code>js/desktop-fit.js</code>). The book stays full size (Eddie chose bigger text over fitting the whole book on screen, 2026-12-10); smaller windows scroll down and sideways.</li>
 </ul>
